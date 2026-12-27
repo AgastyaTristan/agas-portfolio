@@ -210,7 +210,7 @@
 }
 
 .intro-type-cursor {
-  display: none;
+  visibility: hidden;
 }
 
 [data-intro] .hero-foot {
@@ -288,7 +288,7 @@
   }
 
   .intro-type-cursor {
-    display: block;
+    visibility: visible;
     left: var(--typed);
     opacity: 0;
     animation: intro-shown 0.6s 0.8s;
