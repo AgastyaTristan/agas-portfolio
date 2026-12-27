@@ -7,13 +7,14 @@ import { layOut, play, roles } from "./swarm";
 const PICTURE_TIMEOUT = 1500;
 const CURSORS = 24;
 const tones = { layout: "kombi", type: "mango", color: "kecak", photo: "bone" } as const;
-const finishingEvents = ["pointerdown", "click", "wheel", "touchmove", "scroll", "keydown", "resize"] as const;
+const finishingEvents = ["pointerdown", "click", "wheel", "touchmove", "keydown", "resize"] as const;
 
 const wait = (ms: number) => new Promise((resolve) => setTimeout(resolve, ms));
 const never = () => () => {};
+const toTop = () => window.scrollTo({ top: 0, behavior: "instant" });
 const isWanted = () => document.documentElement.dataset.intro !== undefined;
 
-/** A swarm of cursors builds the whole site once per session. The choreography is in swarm.ts. */
+/** A swarm of cursors builds the whole site each time it loads. The choreography is in swarm.ts. */
 export function SwarmIntro() {
   const wanted = useSyncExternalStore(never, isWanted, () => false);
   const [done, setDone] = useState(false);
@@ -41,16 +42,25 @@ export function SwarmIntro() {
       if (signal.aborted) return;
       clear();
       delete root.dataset.intro;
+      history.scrollRestoration = "auto";
       setDone(true);
     };
     for (const event of finishingEvents) {
       window.addEventListener(event, finish, { signal, passive: true });
     }
+    // After a reload the browser scrolls back to the old place while the page loads. Later scrolls are the visitor's.
+    const onScroll = () => {
+      if (window.scrollY === 0) return;
+      if (document.readyState === "complete" && root.dataset.intro === "play") finish();
+      else toTop();
+    };
+    window.addEventListener("scroll", onScroll, { signal, passive: true });
 
     const camera = layOut(layers);
     Promise.race([camera.ready, wait(PICTURE_TIMEOUT)]).then(() => {
       if (signal.aborted) return;
-      if (root.dataset.intro !== "wait" || window.scrollY > 0) return finish();
+      if (root.dataset.intro !== "wait") return finish();
+      toTop();
       const show = play(layers, camera);
       animations = show.animations;
       root.dataset.intro = "play";
