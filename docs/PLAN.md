@@ -52,24 +52,25 @@ Kontras teks dicek minimal 4,5:1, dan minimal 3:1 untuk nama besar di atas foto 
 
 Semua font dimuat lewat `next/font`, jadi tidak ada request ke Google saat website dibuka.
 
-### Animasi "agent merangkai website"
+### Animasi "swarm rebuild"
 
-Beberapa kursor berlabel masuk ke layar dan membangun Home di depan pengunjung:
+Layar dibuka seperti kanvas Figma: Home, About, History, Project, Gallery, dan Contact berjajar, isinya masih berserakan. Kawanan kursor memasang semuanya, lalu kamera masuk ke Home.
 
 ```text
- [layout]   menarik kotak hero       -> foto kombi muncul dari balok pixel
- [type]     mengetik per huruf       -> A g a s t y a  T r i s t a n
- [color]    mewarnai foto            -> foto abu-abu menjadi senja, dari kiri ke kanan
- [photo]    memasang teks dan tombol -> kalimat pembuka dan dua tombol muncul
+ 0,0 - 3,3 detik  24 kursor (12 di HP) memungut potongan dan memasangnya, semua layar terisi bersamaan
+ 3,3 - 3,5 detik  jeda sebentar, seluruh website terlihat jadi
+ 3,5 - 4,5 detik  kamera masuk ke Home, kursor lain menyebar keluar
 ```
+
+Label kursor: `layout`, `type`, `color`, `photo`. Potongannya disalin dari section asli, jadi selalu sama dengan isi website.
 
 Aturannya:
 
-- Berjalan sekitar 4 detik, hanya saat halaman pertama dibuka, dan sekali per sesi browser.
-- Ada tombol "Lewati". Klik, scroll, atau tombol keyboard apa pun juga langsung menyelesaikannya.
+- Berjalan sekitar 4,5 detik, hanya saat halaman pertama dibuka, dan sekali per tab browser.
+- Ada tombol "Skip intro". Klik, scroll, atau tombol keyboard apa pun juga langsung menyelesaikannya.
 - Isi halaman sudah ada di HTML sejak awal, jadi mesin pencari dan pembaca layar tidak menunggu animasi.
 - Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di section lain hanya muncul satu kursor kecil di judul.
-- Mobile memakai dua kursor. Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.
+- Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.
 
 ## 4. Isi halaman
 

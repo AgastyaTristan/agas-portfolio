@@ -59,6 +59,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
   - Tiap section pas satu layar laptop: ukuran halaman ikut tinggi layar (`html` di `globals.css`, 13 sampai 16 px). Dicek di 1280x680, 1470x797, 1470x830, 1440x900, dan 1728x990. Section About terdiri dari dua layar: profil dan riwayat. HP dan tablet tegak tetap mengikuti panjang isi.
   - Rak project bergulir ke samping, kaset naik satu per satu saat pertama terlihat, dan kaset terbuka saat hover. Di HP ketukan pertama membuka kaset, ketukan kedua membuka detail. Seret dengan mouse diganti geser trackpad serta tombol panah.
   - Rak project berputar tanpa ujung di kedua arah. Kaset yang lewat dipindahkan ke sisi lain di luar layar, posisi scroll tidak diubah supaya momentum tidak putus. Hasil filter yang muat di satu layar tetap diam di tengah. Dicek di 375, 1470, dan 1920 px.
+  - Animasi pembuka diganti menjadi swarm rebuild: 24 kursor (12 di HP) merangkai keenam layar website di satu kanvas, lalu kamera masuk ke Home, total 4,5 detik. Dicek di 320, 375, 768, 1024, dan 1470 px, termasuk melewati di awal, tengah, dan akhir lewat klik, scroll, keyboard, tombol Skip, dan ubah ukuran jendela. Gerakan stabil 60 fps, juga dengan CPU diperlambat 4 kali. Lighthouse HP 97 dan 98 untuk performa, 100 untuk nilai lain.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
@@ -70,7 +71,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Foto diri di About dan foto di folder Photography tetap dipakai, karena permintaan revisi hanya untuk hero dan Contact.
 - Favicon (kursor kuning) dan gambar pratinjau link (nama pixel di latar gelap) dipakai tanpa desain Figma. Agas menyetujuinya saat meminta merge semua PR.
 - Link Cerberus memakai https://cerberusracingitb.com/ karena alamat Vercel lamanya 404.
-- Ukuran section dan perilaku rak di website sekarang berbeda dari Figma, atas permintaan langsung Agas. Figma belum disesuaikan.
+- Ukuran section, perilaku rak, dan animasi pembuka di website sekarang berbeda dari Figma, atas permintaan langsung Agas. Figma belum disesuaikan.
 
 **Temuan**
 - Repo GitHub ini memakai format hash SHA-256, berbeda dari repo Agas yang lain (SHA-1). Repo lokal awalnya SHA-1 sehingga push ditolak, lalu dikonversi dengan `git fast-export` dan `git fast-import`. Hash commit berubah, isinya sama. Saat clone tidak perlu langkah khusus.
