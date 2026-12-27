@@ -14,7 +14,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 5 | Data konten | Selesai |
 | 6 | Home | Selesai |
 | 7 | Animasi kursor agent | Selesai |
-| 8 | Pop-up detail | Belum |
+| 8 | Pop-up detail | Selesai |
 | 9 | Project | Belum |
 | 10 | Gallery | Belum |
 | 11 | About dan Contact | Belum |
@@ -48,6 +48,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 6: hero foto kombi dengan nama pixel, kalimat pembuka, dua tombol, dua kursor, dan teks berjalan. Posisi di 1440 px sama dengan Figma, dicek juga di 390, 768, dan 1920 px. Teks berjalan diam kalau `prefers-reduced-motion` aktif.
 - Langkah 7: empat kursor berlabel merangkai Home dalam 4 detik, sekali per sesi. Klik, scroll, tombol keyboard, dan Skip intro sudah dicek bisa mengakhirinya. Setiap judul section punya satu kursor kecil. `prefers-reduced-motion` dicek dengan memalsukan jawabannya di skrip, belum dengan pengaturan sistem sungguhan.
 - Perbaikan setelah langkah 7: kursor type ketiga yang tertinggal setelah intro disembunyikan, intro tetap tampil di tautan `?utm_…`, dan halaman tidak lagi bisa digeser ke samping di lebar 320 dan 768 px.
+- Langkah 8: pop-up detail untuk project dan foto. Esc, klik di luar, tombol Back, panah kiri dan kanan, fokus kembali ke item asal, dan alamat ?open=<slug> sudah dicek
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.

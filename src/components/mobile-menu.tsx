@@ -2,6 +2,7 @@
 
 import { useEffect, useRef } from "react";
 import { sections, type SectionId } from "@/data/sections";
+import { PixelIcon } from "./pixel-icons";
 import { Wordmark } from "./wordmark";
 
 export function MobileMenu({ active }: { active: SectionId }) {
@@ -42,12 +43,7 @@ export function MobileMenu({ active }: { active: SectionId }) {
             onClick={close}
             className="-mr-2 flex size-11 items-center justify-center"
           >
-            <svg aria-hidden="true" viewBox="0 0 7 7" className="size-7" shapeRendering="crispEdges">
-              <path
-                fill="currentColor"
-                d="M0 0h1v1h1v1h1v1h1v-1h1v-1h1v-1h1v1h-1v1h-1v1h-1v1h1v1h1v1h1v1h-1v-1h-1v-1h-1v-1h-1v1h-1v1h-1v1h-1v-1h1v-1h1v-1h1v-1h-1v-1h-1v-1h-1z"
-              />
-            </svg>
+            <PixelIcon name="close" className="size-7" />
           </button>
         </div>
         <nav aria-label="Main" className="px-5 py-14">

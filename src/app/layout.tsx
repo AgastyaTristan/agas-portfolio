@@ -1,5 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Jersey_10 } from "next/font/google";
+import { Suspense } from "react";
+import { DetailDialog } from "@/components/detail-dialog";
 import { Footer } from "@/components/footer";
 import { introScript } from "@/components/intro-script";
 import { Navbar } from "@/components/navbar";
@@ -40,6 +42,9 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <Navbar />
         <main id="main" className="overflow-x-clip">{children}</main>
         <Footer />
+        <Suspense>
+          <DetailDialog />
+        </Suspense>
       </body>
     </html>
   );
