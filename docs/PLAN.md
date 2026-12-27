@@ -66,7 +66,7 @@ Label kursor: `layout`, `type`, `color`, `photo`. Potongannya disalin dari secti
 
 Aturannya:
 
-- Berjalan sekitar 4,5 detik, hanya saat halaman pertama dibuka, dan sekali per tab browser.
+- Berjalan sekitar 4,5 detik, setiap kali halaman dimuat, termasuk reload. Reload selalu mulai lagi dari atas. Link ke section atau pop-up dan tombol kembali langsung ke tempatnya.
 - Ada tombol "Skip intro". Klik, scroll, atau tombol keyboard apa pun juga langsung menyelesaikannya.
 - Isi halaman sudah ada di HTML sejak awal, jadi mesin pencari dan pembaca layar tidak menunggu animasi.
 - Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di section lain hanya muncul satu kursor kecil di judul.
