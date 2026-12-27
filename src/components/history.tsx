@@ -21,7 +21,7 @@ export function History() {
 
   return (
     <div className="history">
-      <h3 className="text-line md:text-heading">Where I&apos;ve been</h3>
+      <h3 className="text-line md:text-heading-small">Where I&apos;ve been</h3>
 
       <div className="history-body">
         <div role="group" aria-label="Folders" className="history-folders">
@@ -86,7 +86,7 @@ export function History() {
               <h4 className="font-display text-line">{photography.title}</h4>
               <p className="mt-4 md:mt-7 md:text-lead md:font-medium">{photography.text[0]}</p>
               <p className="mt-4 md:mt-7">{photography.text[1]}</p>
-              <div className="mt-7 md:mt-12">
+              <div className="mt-7 md:mt-9">
                 <ButtonLink href="#gallery" variant="outline">
                   Open the gallery
                 </ButtonLink>

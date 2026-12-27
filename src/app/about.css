@@ -169,28 +169,30 @@
 @media (width >= 48rem) {
   .about {
     display: grid;
+    min-height: var(--screen);
+    grid-template-rows: 1fr auto;
     grid-template-columns: 32.64% 1fr;
-    padding-bottom: 3.125rem;
+    padding-bottom: 2rem;
   }
 
   .about-photo {
     height: 100%;
-    min-height: min(51.875rem, 100svh - var(--navbar));
-    align-items: flex-end;
+    /* The text sets the height of the row, the photo is cropped to it. */
+    contain: size;
   }
 
   .about-cutout {
-    width: min(17.5rem, 80%);
-    margin-top: 4rem;
-    align-self: flex-end;
+    width: min(16rem, 80%);
+    margin-top: 2.5rem;
   }
 
   .about-text {
-    padding: 6.25rem 3.75rem 3.5rem 6.25%;
+    align-self: center;
+    padding: 2.5rem 3.75rem 2rem 6.25%;
   }
 
   .about-title {
-    font-size: clamp(4.5rem, 10vw, 9rem);
+    font-size: clamp(4.5rem, 10vw, 7.5rem);
   }
 
   /* The text itself lines up with the paragraphs, the box sticks out around it. */
@@ -237,7 +239,11 @@
   }
 
   .history {
-    padding: 5rem 3.75rem 4.5rem;
+    display: flex;
+    min-height: var(--screen);
+    flex-direction: column;
+    justify-content: center;
+    padding: 2.5rem 3.75rem;
     background: var(--color-hill);
   }
 
@@ -245,14 +251,14 @@
     display: grid;
     grid-template-columns: 10.625rem 1fr;
     gap: 4.375rem;
-    margin-top: 2.5rem;
+    margin-top: 1.75rem;
   }
 
   .history-folders {
     display: flex;
     flex-direction: column;
-    gap: 3.5rem;
-    padding-top: 1rem;
+    gap: 2rem;
+    padding-top: 0.5rem;
   }
 
   .history-folder {
@@ -262,7 +268,7 @@
   .history-window {
     display: flex;
     min-width: 0;
-    min-height: 41.25rem;
+    min-height: 36rem;
     flex-direction: column;
     border: 3px solid var(--folder);
     background: var(--color-night);
@@ -287,12 +293,12 @@
   .history-row,
   .history-rows:not([data-all]) .history-row:nth-child(n + 4) {
     display: grid;
-    min-height: 4.625rem;
+    min-height: 4rem;
     grid-template-columns: 14.75rem 1fr 1fr;
     align-items: center;
     gap: 0;
     margin: 0 1.25rem;
-    padding: 0.75rem 0;
+    padding: 0.5rem 0;
     border-color: rgb(181 166 201 / 0.3);
   }
 
@@ -334,7 +340,7 @@
   }
 
   .history-story {
-    padding: 3.5rem 2.5rem;
+    padding: 2.5rem;
   }
 }
 
