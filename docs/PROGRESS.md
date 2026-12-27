@@ -9,7 +9,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 0 | Init project, git, remote | Selesai |
 | 1 | Desain Figma | Selesai, di-ACC 27 Desember 2026 |
 | 2 | Bersihkan starter, pasang Motion | Selesai |
-| 3 | Foto WebP dan pengecekan ukuran | Belum |
+| 3 | Foto WebP dan pengecekan ukuran | Selesai |
 | 4 | Tema, navbar, footer | Belum |
 | 5 | Data konten | Belum |
 | 6 | Home | Belum |
@@ -42,6 +42,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Revisi 3 dari Agas selesai: tulisan hero diperbesar. Nama jadi dua baris dan menu navbar 16 ke 20 px. Kalimat pembuka dan tombol sempat dibesarkan, lalu dikembalikan ke 48 px dan 16 px atas permintaan Agas. Mobile dan storyboard ikut disesuaikan.
 - Desain Figma di-ACC Agas.
 - Langkah 2: file contoh Next.js dihapus, Motion 15 dipasang (`motion/react`). Lint dan build lolos, halaman lokal terbuka tanpa error console.
+- Langkah 3: 13 gambar WebP dibuat (terbesar 454 KB, tanpa EXIF), background foto Agas dihapus dan tepinya bersih di latar gelap, `npm run check:images` menolak file non-WebP dan file di atas 500 KB.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
