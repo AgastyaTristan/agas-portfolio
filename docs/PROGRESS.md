@@ -11,7 +11,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 2 | Bersihkan starter, pasang Motion | Selesai |
 | 3 | Foto WebP dan pengecekan ukuran | Selesai |
 | 4 | Tema, navbar, footer | Selesai |
-| 5 | Data konten | Belum |
+| 5 | Data konten | Selesai |
 | 6 | Home | Belum |
 | 7 | Animasi kursor agent | Belum |
 | 8 | Pop-up detail | Belum |
@@ -44,6 +44,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 2: file contoh Next.js dihapus, Motion 15 dipasang (`motion/react`). Lint dan build lolos, halaman lokal terbuka tanpa error console.
 - Langkah 3: 13 gambar WebP dibuat (terbesar 454 KB, tanpa EXIF), background foto Agas dihapus dan tepinya bersih di latar gelap, `npm run check:images` menolak file non-WebP dan file di atas 500 KB.
 - Langkah 4: tema tujuh warna, Jersey 10 dan Familjen Grotesk lewat `next/font`, navbar menempel dengan blok biru yang mengikuti section, menu mobile memakai `<dialog>`, footer, dan lima section kosong. Navigasi dicek di 1440 dan 375 px.
+- Langkah 5: data profil, 11 project, 4 foto, 16 skill, dan riwayat di `src/data`, ikon Devicon di `public/icons`, dan `docs/CREDITS.md`. Data kamera dari EXIF asli. Semua link project membalas 200.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
