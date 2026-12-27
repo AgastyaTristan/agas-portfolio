@@ -2,6 +2,7 @@
 @import "./hero.css" layer(components);
 @import "./detail.css" layer(components);
 @import "./shelf.css" layer(components);
+@import "./gallery.css" layer(components);
 
 @theme {
   --color-*: initial;
