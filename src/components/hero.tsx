@@ -17,7 +17,7 @@ export function Hero() {
             fill
             preload
             fetchPriority="high"
-            sizes="(width < 48rem) 250vw, 100vw"
+            sizes="(width < 48rem) 165vw, 100vw"
             className="object-cover object-[53.6%_50%] md:object-[50%_75%]"
           />
           <div className="hero-shade absolute inset-x-0 top-0 -bottom-px" />
