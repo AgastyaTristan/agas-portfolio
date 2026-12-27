@@ -52,24 +52,25 @@ Kontras teks dicek minimal 4,5:1, dan minimal 3:1 untuk nama besar di atas foto 
 
 Semua font dimuat lewat `next/font`, jadi tidak ada request ke Google saat website dibuka.
 
-### Animasi "agent merangkai website"
+### Animasi "swarm rebuild"
 
-Beberapa kursor berlabel masuk ke layar dan membangun Home di depan pengunjung:
+Hanya Home yang dirangkai, langsung di ukuran asli, sekitar 2 detik:
 
 ```text
- [layout]   menarik kotak hero       -> foto kombi muncul dari balok pixel
- [type]     mengetik per huruf       -> A g a s t y a  T r i s t a n
- [color]    mewarnai foto            -> foto abu-abu menjadi senja, dari kiri ke kanan
- [photo]    memasang teks dan tombol -> kalimat pembuka dan dua tombol muncul
+ 0,0 - 0,6 detik  kursor photo menarik foto van dari kartu kecil sampai memenuhi layar
+ 0,2 - 1,6 detik  kursor lain membawa masuk nama, logo, menu, kalimat, tombol, dan teks berjalan dari segala arah
+ sampai 2,0 detik kursor yang selesai keluar, dua kursor tetap tinggal
 ```
+
+Satu potongan dibawa satu kursor: 13 di laptop, 9 di HP. Label kursor: `layout`, `type`, `color`, `photo`.
 
 Aturannya:
 
-- Berjalan sekitar 4 detik, hanya saat halaman pertama dibuka, dan sekali per sesi browser.
-- Ada tombol "Lewati". Klik, scroll, atau tombol keyboard apa pun juga langsung menyelesaikannya.
+- Berjalan setiap kali halaman dimuat, termasuk reload. Reload selalu mulai lagi dari atas. Link ke section atau pop-up dan tombol kembali langsung ke tempatnya.
+- Klik, scroll, atau tombol keyboard apa pun langsung menyelesaikannya. Tombol Skip tidak ada karena animasinya singkat.
 - Isi halaman sudah ada di HTML sejak awal, jadi mesin pencari dan pembaca layar tidak menunggu animasi.
 - Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di section lain hanya muncul satu kursor kecil di judul.
-- Mobile memakai dua kursor. Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.
+- Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.
 
 ## 4. Isi halaman
 
@@ -114,7 +115,7 @@ Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus
 - Deretan punggung kaset yang bisa digeser ke samping. Kaset muncul satu per satu, dan satu kaset selalu terbuka memperlihatkan cover.
 - Hover: kaset berputar memperlihatkan cover. Klik: pop-up detail. Di HP: ketukan pertama membuka kaset, ketukan kedua membuka detail.
 - Filter: All, Web, Game, Data, Video.
-- Bisa digeser dengan drag, tombol panah, dan keyboard. Di mobile memakai swipe.
+- Bisa digeser dengan trackpad, tombol panah, dan keyboard. Di mobile memakai swipe. Rak berputar tanpa ujung, kecuali hasil filter yang muat di satu layar.
 
 ### Gallery
 

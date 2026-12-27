@@ -1,0 +1,49 @@
+/*
+ * The opening. It applies only while <html> carries data-intro, set by intro-script.ts
+ * and removed by swarm-intro.tsx, which also holds the movement itself.
+ */
+[data-intro="wait"] .hero-photo::after {
+  position: absolute;
+  inset: 0 0 -1px;
+  background: var(--color-night);
+  content: "";
+}
+
+[data-intro="wait"] :is(header > *, .hero-agastya, .hero-tristan, .hero-foot, .marquee) {
+  opacity: 0;
+}
+
+[data-intro] {
+  /* Parts start outside the screen. */
+  overflow-x: hidden;
+
+  .hero {
+    overflow: visible;
+  }
+
+  #home ~ * {
+    visibility: hidden;
+  }
+
+  /* The swarm brings its own two, which land on the same spots. */
+  .hero-type-cursor,
+  .hero-photo-cursor {
+    animation: none;
+    opacity: 0;
+  }
+}
+
+.swarm {
+  position: fixed;
+  inset: 0;
+  z-index: 51;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.swarm-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
