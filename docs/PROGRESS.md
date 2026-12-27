@@ -10,7 +10,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 1 | Desain Figma | Selesai, di-ACC 27 Desember 2026 |
 | 2 | Bersihkan starter, pasang Motion | Selesai |
 | 3 | Foto WebP dan pengecekan ukuran | Selesai |
-| 4 | Tema, navbar, footer | Belum |
+| 4 | Tema, navbar, footer | Selesai |
 | 5 | Data konten | Belum |
 | 6 | Home | Belum |
 | 7 | Animasi kursor agent | Belum |
@@ -43,6 +43,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Desain Figma di-ACC Agas.
 - Langkah 2: file contoh Next.js dihapus, Motion 15 dipasang (`motion/react`). Lint dan build lolos, halaman lokal terbuka tanpa error console.
 - Langkah 3: 13 gambar WebP dibuat (terbesar 454 KB, tanpa EXIF), background foto Agas dihapus dan tepinya bersih di latar gelap, `npm run check:images` menolak file non-WebP dan file di atas 500 KB.
+- Langkah 4: tema tujuh warna, Jersey 10 dan Familjen Grotesk lewat `next/font`, navbar menempel dengan blok biru yang mengikuti section, menu mobile memakai `<dialog>`, footer, dan lima section kosong. Navigasi dicek di 1440 dan 375 px.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
