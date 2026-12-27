@@ -29,7 +29,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Tiga commit pertama di-push ke `main`.
 - File Figma dibuat: https://www.figma.com/design/5JVOQJRBhWcNNmUtRqkNdP
 - `CLAUDE.md` dan catatan di vault Obsidian dibuat.
-- Desain Figma selesai dan sudah dicek lewat screenshot: Foundations, lima halaman desktop (1440 px), pop-up project dan foto, tujuh layar mobile (390 px), dan storyboard animasi pembuka.
+- Desain Figma selesai dan sudah dicek lewat screenshot: Foundations, lima halaman desktop (1440 px), pop-up project dan foto, delapan layar mobile (390 px), dan storyboard animasi pembuka.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
@@ -45,5 +45,6 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 
 **Menunggu dari Agas**
 - ACC desain Figma.
+- Tombol "View the code" hanya dipasang untuk project yang repo-nya publik. Cerberus tidak punya repo publik di akun Agas.
 - Judul foto: "Good boy", "Red horns", "Kecak at dusk", dan "The council" masih usulan.
 - Gambar teaser untuk empat project video. Sampai ada, sampulnya hanya tipografi.
