@@ -54,15 +54,17 @@ Semua font dimuat lewat `next/font`, jadi tidak ada request ke Google saat websi
 
 ### Animasi "swarm rebuild"
 
-Hanya Home yang dirangkai, langsung di ukuran asli, sekitar 2 detik:
+Mengikuti gaya "Swarm Rebuild" dari video contoh Agas. Potongan tidak dibawa terbang, tetapi digambar di tempatnya seperti di Figma. Totalnya sekitar 3,2 detik:
 
 ```text
- 0,0 - 0,6 detik  kursor photo menarik foto van dari kartu kecil sampai memenuhi layar
- 0,2 - 1,6 detik  kursor lain membawa masuk nama, logo, menu, kalimat, tombol, dan teks berjalan dari segala arah
- sampai 2,0 detik kursor yang selesai keluar, dua kursor tetap tinggal
+ 0,0 - 0,7 detik  kawanan kursor berputar mengelilingi logo AT
+ 0,7 - 1,8 detik  kursor menyebar, menarik kotak foto, logo, menu, dan teks berjalan; kotak abu-abu berubah jadi isinya
+ 1,4 - 2,6 detik  nama dan kalimat diketik di dalam bingkainya, tombol digambar
+ 2,1 - 3,1 detik  Agastya lalu Tristan ditarik dari kecil ke ukuran penuh
+ sampai 3,2 detik kursor memudar, dua kursor tetap tinggal
 ```
 
-Satu potongan dibawa satu kursor: 13 di laptop, 9 di HP. Label kursor: `layout`, `type`, `color`, `photo`.
+Satu potongan digambar satu kursor: 13 di laptop, 9 di HP, ditambah beberapa kursor pengiring. Bingkai membawa label ukuran seperti di Figma. Garis bantu, penggaris, dan garis rata kiri merah ikut muncul sebentar (penggaris dan garis merah hanya di laptop).
 
 Aturannya:
 
