@@ -1,6 +1,7 @@
 @import "tailwindcss";
 @import "./hero.css" layer(components);
 @import "./detail.css" layer(components);
+@import "./shelf.css" layer(components);
 
 @theme {
   --color-*: initial;

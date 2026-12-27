@@ -1,0 +1,220 @@
+/*
+ * --distance is how many places a tape stands from the middle: 0 shows its cover, 1 and
+ * further away show the spine. Everything between is the turn of the box.
+ * Lengths are drawn at desktop size and scaled with --px.
+ */
+.rack {
+  --px: 0.94px;
+  --gap: calc(207 * var(--px));
+  --pitch: calc(86 * var(--px));
+  --cassette-x: calc(-10 * var(--px));
+  --cassette-turn: -8deg;
+  position: relative;
+  isolation: isolate;
+  height: calc(478 * var(--px));
+  /* The board hides whatever slides below it. */
+  clip-path: inset(-20rem 0 0);
+  cursor: grab;
+  touch-action: pan-y;
+  user-select: none;
+}
+
+.rack:active {
+  cursor: grabbing;
+}
+
+.rack-slot {
+  --near: clamp(-1, var(--distance), 1);
+  --turn: calc(1 - max(var(--near), -1 * var(--near)));
+  --angle: calc(90deg * var(--turn));
+  position: absolute;
+  bottom: 0;
+  left: 50%;
+  width: calc(71 * var(--px));
+  height: calc(442 * var(--px));
+  margin-left: calc(-35.5 * var(--px));
+  transform: translateX(calc(var(--gap) * var(--near) + var(--pitch) * (var(--distance) - var(--near))));
+}
+
+.tape {
+  display: block;
+  height: 100%;
+  transition: translate 0.2s ease-out, rotate 0.2s ease-out;
+}
+
+.tape:focus-visible {
+  outline-offset: 6px;
+}
+
+.tape-box {
+  position: relative;
+  display: block;
+  height: 100%;
+  transform-style: preserve-3d;
+  transform: perspective(calc(1400 * var(--px))) translateY(calc(-14 * var(--px) * var(--turn)))
+    rotate(calc(-4deg * var(--turn)))
+    translateZ(calc(-153 * var(--px) * cos(var(--angle)) - 35.5 * var(--px) * sin(var(--angle))))
+    rotateY(calc(-1 * var(--angle)));
+}
+
+/* Hidden until the box is most of the way round. */
+.cassette {
+  position: absolute;
+  top: 0;
+  left: calc(-97 * var(--px));
+  width: calc(265 * var(--px));
+  max-width: none;
+  opacity: clamp(0, (var(--turn) - 0.6) * 5, 1);
+  transform: translate(calc(var(--cassette-x) * var(--turn)), calc(14 * var(--px) * var(--turn)))
+    rotate(calc(var(--cassette-turn) * var(--turn)));
+}
+
+.tape-spine,
+.tape-cover {
+  position: absolute;
+  top: 0;
+  display: flex;
+  flex-direction: column;
+  overflow: hidden;
+  background: var(--paper);
+  color: var(--ink);
+  border: solid var(--band);
+  border-width: calc(12 * var(--px)) 0;
+  backface-visibility: hidden;
+  font-family: var(--font-body);
+}
+
+.tape-spine {
+  inset: 0;
+  align-items: center;
+  transform: translateZ(calc(153 * var(--px)));
+}
+
+.tape-cover {
+  left: calc(-117.5 * var(--px));
+  width: calc(306 * var(--px));
+  height: calc(449 * var(--px));
+  border-top-width: 0;
+  transform: rotateY(90deg) translateZ(calc(35.5 * var(--px)));
+}
+
+.tape-thumb {
+  position: relative;
+  width: calc(54 * var(--px));
+  height: calc(54 * var(--px));
+  margin-top: calc(10 * var(--px));
+  flex-shrink: 0;
+}
+
+.tape-play {
+  display: flex;
+  height: 100%;
+  align-items: center;
+  justify-content: center;
+  background: var(--band);
+  color: var(--paper);
+}
+
+.tape-title {
+  display: flex;
+  flex-grow: 1;
+  align-items: center;
+  justify-content: center;
+  line-height: 1;
+  white-space: nowrap;
+  writing-mode: vertical-rl;
+}
+
+.tape-meta {
+  width: calc(54 * var(--px));
+  padding: calc(6 * var(--px)) 0 calc(10 * var(--px));
+  border-top: 2px solid;
+  font-size: calc(12.75 * var(--px));
+  font-weight: 700;
+  line-height: 1.33;
+  text-align: center;
+}
+
+.tape-cover-title {
+  display: flex;
+  height: calc(153 * var(--px));
+  align-items: center;
+  padding: 0 calc(18 * var(--px));
+  line-height: 0.95;
+}
+
+.tape-cover-image {
+  position: relative;
+  height: calc(192 * var(--px));
+}
+
+.tape-cover-meta {
+  padding: calc(22 * var(--px)) calc(18 * var(--px));
+  font-size: calc(17 * var(--px));
+  font-weight: 700;
+  line-height: 1.5;
+}
+
+.rack-board {
+  position: relative;
+  height: 14px;
+  border-top: 4px solid var(--color-dusk);
+  background: var(--color-hill);
+}
+
+/* Two lines on phones, always one line on wider screens. */
+.shelf-title {
+  display: flex;
+  min-height: 6rem;
+  align-items: center;
+  justify-content: center;
+  font-size: min(3rem, (100vw - 2.5rem) / (var(--length) * 0.25));
+  line-height: 1;
+}
+
+@media (width >= 48rem) {
+  .rack {
+    /* A little smaller on short screens, so the button below stays in view. */
+    --px: clamp(0.88px, (100svh - 30.5rem) / 478, 1px);
+    --gap: 294.6px;
+    --pitch: 91.3px;
+    --cassette-x: 92px;
+    --cassette-turn: 9deg;
+  }
+
+  .shelf-title {
+    min-height: 5.4rem;
+    font-size: min(6rem, (100vw - 19rem) / (var(--length) * 0.38));
+    white-space: nowrap;
+  }
+}
+
+@media (hover: hover) {
+  .rack-slot:hover {
+    z-index: 60 !important;
+  }
+
+  .tape:hover {
+    translate: 0 calc(-26 * var(--px));
+    rotate: 3deg;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .rack-slot {
+    animation: tape-in 0.35s ease-out backwards;
+  }
+
+  @keyframes tape-in {
+    from {
+      translate: 0 3rem;
+      opacity: 0;
+    }
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .tape {
+    transition: none;
+  }
+}
