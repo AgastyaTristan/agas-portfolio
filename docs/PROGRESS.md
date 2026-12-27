@@ -7,7 +7,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | # | Langkah | Status |
 |---|---|---|
 | 0 | Init project, git, remote | Selesai |
-| 1 | Desain Figma | Revisi 1 selesai, menunggu ACC |
+| 1 | Desain Figma | Revisi 2 selesai, menunggu ACC |
 | 2 | Bersihkan starter, pasang Motion | Belum |
 | 3 | Foto WebP dan pengecekan ukuran | Belum |
 | 4 | Tema, navbar, footer | Belum |
@@ -34,6 +34,11 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
   - Lima halaman digabung jadi satu halaman dengan lima section, desktop dan mobile.
   - "Agastya Tristan" dan logo "AT" dibuat ulang dari satu huruf script.
   - Gallery tertutup secara bawaan. Foto muncul saat hover, atau ketukan di mobile.
+- Revisi 2 dari Agas selesai dan dicek lewat screenshot, desktop dan mobile:
+  - Hero tanpa foto diri dan tanpa label Projects, Gallery, About me, Say hi. Nama jadi satu baris di atas foto kombi.
+  - Tujuh warna dibuat lebih kalem di seluruh file. Teks di atas warna aksen selalu gelap.
+  - Contact dirancang ulang sebagai kartu pos tanpa foto diri, kontak ditulis 42 px (mobile 26 px) dengan tombol Copy.
+  - Storyboard animasi pembuka disesuaikan: layout, type, color, photo.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
@@ -41,17 +46,19 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Cuplikan project, foto, dan kontak di Home dihapus karena section aslinya ada di halaman yang sama.
 - Photo2 dan cerita fotografi masuk ke folder Photography di About. Di mobile tetap tampil langsung.
 - Gallery di mobile memakai map yang ditumpuk ke bawah. Ketukan pertama membuka map, ketukan pada foto membuka pop-up.
-- Pita teks berjalan berubah dari merah ke kuning supaya tidak menyatu dengan panel merah About.
+- Pita teks berjalan memakai warna panel gelap dengan titik kuning. Versi merah menyatu dengan panel About, versi kuning terlalu ramai.
+- Foto diri di About dan foto di folder Photography tetap dipakai, karena permintaan revisi hanya untuk hero dan Contact.
 - Link Cerberus memakai https://cerberusracingitb.com/ karena alamat Vercel lamanya 404.
 
 **Temuan**
 - Repo GitHub ini memakai format hash SHA-256, berbeda dari repo Agas yang lain (SHA-1). Repo lokal awalnya SHA-1 sehingga push ditolak, lalu dikonversi dengan `git fast-export` dan `git fast-import`. Hash commit berubah, isinya sama. Saat clone tidak perlu langkah khusus.
 - Belum diuji apakah Vercel bisa mengimpor repo SHA-256. Cek ini sebelum langkah deploy.
 - Vision bawaan macOS bisa memotong background Photo1 dengan bersih. Potongan Photo2 ikut membawa taplak meja, jadi Photo2 dipakai utuh.
+- Di Figma, mengganti nilai variabel warna bisa menghapus transparansi cat yang terhubung ke variabel itu. Transparansi sekarang disimpan di layer.
 - Gallery4 perlu target ukuran file (`cwebp -size`), karena kualitas 72 masih 964 KB.
 
 **Menunggu dari Agas**
-- ACC desain Figma revisi 1.
+- ACC desain Figma revisi 2.
 - Tombol "View the code" hanya dipasang untuk project yang repo-nya publik. Cerberus tidak punya repo publik di akun Agas.
 - Judul foto: "Good boy", "Red horns", "Kecak at dusk", dan "The council" masih usulan.
 - Gambar teaser untuk empat project video. Sampai ada, sampulnya hanya tipografi.

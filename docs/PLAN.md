@@ -1,6 +1,6 @@
 # Plan website portfolio Agastya Tristan
 
-Status: **plan di-ACC 27 Desember 2026**, lalu direvisi di hari yang sama menjadi satu halaman. Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
+Status: **plan di-ACC 27 Desember 2026**, lalu direvisi dua kali di hari yang sama (satu halaman, kemudian hero, warna, dan Contact). Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
 
 Progress harian ada di [PROGRESS.md](PROGRESS.md).
 
@@ -19,30 +19,30 @@ Selesai berarti:
 
 | Gambar referensi | Dipakai untuk | Yang diambil |
 |---|---|---|
-| 3. Han's Portfolio (rak vinyl) | Tema utama dan Home | Tulisan pixel besar di atas foto penuh, stiker oval, teks berjalan, kursor dan garis penghubung |
+| 3. Han's Portfolio (rak vinyl) | Tema utama dan Home | Tulisan pixel besar di atas foto penuh, teks berjalan, kursor |
 | 2. Akira Kurosawa (kaset VHS) | Project | Deretan punggung kaset, kaset tengah terbuka jadi cover, filter di atas |
 | 1. Délavé (map bertab) | Gallery | Map berwarna bertab yang tertutup, terbuka saat hover |
-| 4. About me (folder macOS) | About dan Contact | Foto tanpa background, judul seperti teks terseleksi, dock ikon skill, folder, menu klik kanan |
+| 4. About me (folder macOS) | About | Foto tanpa background, judul seperti teks terseleksi, dock ikon skill, folder |
 
-Pembagian untuk Project dan Gallery sudah dikonfirmasi.
+Pembagian untuk Project dan Gallery sudah dikonfirmasi. Contact memakai konsep sendiri, yaitu sisi belakang kartu pos (lihat bagian 4).
 
 ## 3. Arah desain
 
 ### Warna
 
-Diambil dari foto Hero (taman saat senja dengan VW kombi) dan foto Kecak, supaya foto dan website terasa satu dunia.
+Diambil dari foto Hero (taman saat senja dengan VW kombi) dan foto Kecak, supaya foto dan website terasa satu dunia. Di revisi 2 semua warna dibuat lebih kalem supaya nyaman di mata.
 
 | Nama | Hex | Peran |
 |---|---|---|
-| Malam | `#15111E` | Background utama |
-| Bukit | `#2A2340` | Panel dan permukaan pop-up |
-| Senja | `#A58BC4` | Teks sekunder dan garis |
-| Tulang | `#F4EEDF` | Teks utama dan tulisan pixel |
-| Kombi | `#3FA7D6` | Link, fokus keyboard, seleksi teks |
-| Kecak | `#E0402F` | Aksen utama |
-| Mangga | `#F5B82E` | Stiker dan kursor |
+| Malam | `#1A1720` | Background utama, teks di atas warna aksen |
+| Bukit | `#272230` | Panel, teks berjalan, permukaan pop-up |
+| Senja | `#B5A6C9` | Teks sekunder dan garis |
+| Tulang | `#EBE3D5` | Teks utama, tulisan pixel, kartu pos Contact |
+| Kombi | `#8DB4C6` | Link, fokus keyboard, seleksi teks |
+| Kecak | `#C8705F` | Aksen utama |
+| Mangga | `#DDB36C` | Tombol utama dan kursor |
 
-Kontras teks dicek minimal 4,5:1.
+Kontras teks dicek minimal 4,5:1, dan minimal 3:1 untuk nama besar di atas foto Hero. Teks di atas Kombi, Kecak, Mangga, dan Senja selalu memakai Malam, karena Tulang di atas warna itu tidak lolos.
 
 ### Huruf
 
@@ -59,8 +59,8 @@ Beberapa kursor berlabel masuk ke layar dan membangun Home di depan pengunjung:
 ```text
  [layout]   menarik kotak hero       -> foto kombi muncul dari balok pixel
  [type]     mengetik per huruf       -> A g a s t y a  T r i s t a n
- [photo]    menyeret foto Agas       -> potongan foto jatuh ke posisinya
- [color]    menempel stiker          -> stiker oval menempel satu per satu
+ [color]    mewarnai foto            -> foto abu-abu menjadi senja, dari kiri ke kanan
+ [photo]    memasang teks dan tombol -> kalimat pembuka dan dua tombol muncul
 ```
 
 Aturannya:
@@ -89,7 +89,7 @@ Seluruh isi ada di satu alamat, `/`. Menu navbar menggulir ke section-nya, dan a
 | About     foto, bio, dock skill, riwayat         |
 | Project   rak 11 kaset                           |
 | Gallery   4 map tertutup                         |
-| Contact   4 folder kontak                        |
+| Contact   kartu pos dengan 4 kontak              |
 | footer                                           |
 +--------------------------------------------------+
 ```
@@ -98,8 +98,8 @@ Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus
 
 ### Home
 
-- Foto Hero layar penuh, tulisan "Agastya Tristan", foto Agas tanpa background, stiker, dan kursor agent.
-- Stiker oval menjadi pintasan ke section lain.
+- Foto kombi layar penuh, tulisan "Agastya Tristan" dalam satu baris, satu kalimat pembuka, dua tombol, dan dua kursor agent. Tidak ada foto diri dan tidak ada label Projects, Gallery, atau About me.
+- Di mobile nama menjadi dua baris. Foto kombi utuh di atas, kalimat dan tombol di bawahnya.
 
 ### About
 
@@ -127,7 +127,12 @@ Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus
 
 ### Contact
 
-Empat folder bergaya desktop. Klik kanan atau tombol "Copy" menyalin isinya.
+Sisi belakang kartu pos, tanpa foto diri. Kiri berisi "Say hi", satu kalimat, tombol "Write an email", dan tanda tangan "Agastya". Kanan berisi prangko foto kombi, cap pos "Bandung", dan empat baris kontak.
+
+- Isi kontak ditulis 42 px di desktop dan 26 px di mobile.
+- Klik pada baris membuka link. Tombol "Copy" di tiap baris menyalin isinya, lalu berubah menjadi "Copied".
+- Hover memberi warna Mangga pada baris.
+- Inspirasi: halaman kontak Hypergiant dan .Flaw Gallery di Awwwards (kertas bergaris, baris kontak besar) serta kumpulan footer.design (kontak menjadi judul).
 
 | Kontak | Isi | Link |
 |---|---|---|
@@ -247,7 +252,10 @@ Format: `<jenis>: <ringkasan singkat>` dalam bahasa Inggris. Jenis yang dipakai:
 | Tulisan nama | Satu huruf script untuk seluruh nama |
 | Jurusan | Sistem dan Teknologi Informasi ITB, ditulis "Information Systems and Technology" |
 | Daftar project | 11 project di bagian 5 |
-| Bahasa website | Inggris penuh, termasuk stiker dan teks berjalan |
+| Hero | Tanpa foto diri dan tanpa label pintasan |
+| Warna | Palet kalem di bagian 3 |
+| Contact | Kartu pos tanpa foto diri, kontak ditulis besar |
+| Bahasa website | Inggris penuh, termasuk teks berjalan |
 | Lokasi | Bandung, mengikuti profil GitHub (pilihan saya, bisa dikoreksi) |
 | Link Cerberus | https://cerberusracingitb.com/ |
 | Urutan kerja | Desain Figma dulu, di-ACC, baru coding |
