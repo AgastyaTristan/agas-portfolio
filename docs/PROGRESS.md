@@ -17,7 +17,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 8 | Pop-up detail | Selesai |
 | 9 | Project | Selesai |
 | 10 | Gallery | Selesai |
-| 11 | About dan Contact | Belum |
+| 11 | About dan Contact | Selesai |
 | 12 | SEO dan performa | Belum |
 | 13 | Cek akhir dan README | Belum |
 
@@ -51,6 +51,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 8: pop-up detail untuk project dan foto. Esc, klik di luar, tombol Back, panah kiri dan kanan, fokus kembali ke item asal, dan alamat ?open=<slug> sudah dicek
 - Langkah 9: rak project berisi 11 kaset dengan filter, seret, tombol panah, dan keyboard. Tujuh link web dan GitHub menjawab 200; empat link Instagram belum bisa dipastikan dari skrip
 - Langkah 10: gallery empat map. Foto muncul saat hover, fokus keyboard, atau ketukan pertama; ketukan kedua membuka pop-up. Foto baru cukup ditambah di src/data/photos.ts
+- Langkah 11: Langkah 11: About (foto, judul terseleksi, dock 16 skill, folder riwayat) dan Contact (kartu pos, tombol salin) selesai.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
