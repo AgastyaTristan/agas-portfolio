@@ -105,7 +105,7 @@ Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus
 
 - Foto Photo1 tanpa background di sisi kiri, judul bergaya teks terseleksi, bio singkat.
 - Dock ikon skill yang membesar saat hover, dengan nama skill. Daftarnya dari README profil GitHub Anda: TypeScript, JavaScript, React, Next.js, Tailwind, Three.js, Vite, Node.js, Express, HTML, CSS, Java, Python, Git, Figma, Vercel.
-- Riwayat dalam tiga folder: Student teams, Study, Photography. Klik folder mengganti isi panel di sebelahnya, jadi halaman tidak memanjang.
+- Riwayat dalam tiga folder: Student teams, Study, Photography. Klik folder mengganti isi panel di sebelahnya, jadi halaman tidak memanjang. Di mobile tampil tiga teratas, dan "See all 8" membuka sisanya di tempat.
 - Photo2 tampil utuh dengan background aslinya di dalam folder Photography.
 
 ### Project
