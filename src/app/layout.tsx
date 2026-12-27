@@ -1,6 +1,7 @@
 import type { Metadata, Viewport } from "next";
 import { Familjen_Grotesk, Jersey_10 } from "next/font/google";
 import { Footer } from "@/components/footer";
+import { introScript } from "@/components/intro-script";
 import { Navbar } from "@/components/navbar";
 import { WordmarkSprite } from "@/components/wordmark";
 import "./globals.css";
@@ -19,7 +20,15 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
   return (
-    <html lang="en" className={`${jersey.variable} ${familjen.variable}`} data-scroll-behavior="smooth">
+    <html
+      lang="en"
+      className={`${jersey.variable} ${familjen.variable}`}
+      data-scroll-behavior="smooth"
+      suppressHydrationWarning
+    >
+      <head>
+        <script dangerouslySetInnerHTML={{ __html: introScript }} />
+      </head>
       <body>
         <WordmarkSprite />
         <a

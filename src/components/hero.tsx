@@ -2,6 +2,7 @@ import Image from "next/image";
 import { heroPhoto, profile } from "@/data/profile";
 import { AgentCursor } from "./agent-cursor";
 import { ButtonLink } from "./button-link";
+import { HomeIntro } from "./home-intro";
 import { Marquee } from "./marquee";
 import { Wordmark } from "./wordmark";
 
@@ -20,16 +21,18 @@ export function Hero() {
             className="object-cover object-[53.6%_50%] md:object-[50%_75%]"
           />
           <div className="hero-shade absolute inset-x-0 top-0 -bottom-px" />
+          <HomeIntro />
         </div>
 
         <h1 id="home-title" className="hero-name">
           <span className="sr-only">{profile.name}</span>
           <span className="hero-agastya">
             <Wordmark name="agastya" className="w-full" />
+            <AgentCursor label="type" tone="mango" className="intro-type-cursor top-[80%]" />
           </span>
           <span className="hero-tristan">
             <Wordmark name="tristan" className="w-full" />
-            <AgentCursor label="type" tone="mango" className="top-[103%] left-[73%] md:left-[87.9%]" />
+            <AgentCursor label="type" tone="mango" className="hero-type-cursor" />
           </span>
         </h1>
 
