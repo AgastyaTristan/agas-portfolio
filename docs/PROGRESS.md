@@ -62,6 +62,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
   - Animasi pembuka diganti menjadi swarm rebuild: 24 kursor (12 di HP) merangkai keenam layar website di satu kanvas, lalu kamera masuk ke Home, total 4,5 detik. Dicek di 320, 375, 768, 1024, dan 1470 px, termasuk melewati di awal, tengah, dan akhir lewat klik, scroll, keyboard, tombol Skip, dan ubah ukuran jendela. Gerakan stabil 60 fps, juga dengan CPU diperlambat 4 kali. Lighthouse HP 97 dan 98 untuk performa, 100 untuk nilai lain. Atas permintaan Agas animasi diputar di setiap muat ulang, bukan sekali per sesi.
   - Lalu disederhanakan atas permintaan Agas: hanya Home yang dirangkai, 13 kursor (9 di HP), sekitar 2 detik. Kanvas berisi semua layar dihapus.
   - Lalu digambar ulang mengikuti video contoh "Swarm Rebuild" dari Agas, karena versi potongan yang dibawa terbang terasa kurang halus. Sekarang 3,2 detik, 60 fps juga di CPU yang diperlambat 4 kali, Lighthouse mobile 97.
+  - Bug dari Agas diperbaiki (28 Desember 2026): scroll membuat animasi langsung hilang. Sekarang scroll ditahan sampai animasi selesai.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
