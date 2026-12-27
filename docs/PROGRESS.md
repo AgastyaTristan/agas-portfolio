@@ -18,7 +18,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 9 | Project | Selesai |
 | 10 | Gallery | Selesai |
 | 11 | About dan Contact | Selesai |
-| 12 | SEO dan performa | Belum |
+| 12 | SEO dan performa | Selesai |
 | 13 | Cek akhir dan README | Belum |
 
 ## 2026-12-27
@@ -52,6 +52,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 9: rak project berisi 11 kaset dengan filter, seret, tombol panah, dan keyboard. Tujuh link web dan GitHub menjawab 200; empat link Instagram belum bisa dipastikan dari skrip
 - Langkah 10: gallery empat map. Foto muncul saat hover, fokus keyboard, atau ketukan pertama; ketukan kedua membuka pop-up. Foto baru cukup ditambah di src/data/photos.ts
 - Langkah 11: Langkah 11: About (foto, judul terseleksi, dock 16 skill, folder riwayat) dan Contact (kartu pos, tombol salin) selesai.
+- Langkah 12: Langkah 12: metadata, gambar pratinjau link, favicon, dan data Person untuk mesin pencari. Lighthouse HP (3 kali): performa 96 sampai 97, aksesibilitas 100, best practices 100, SEO 100. Gambar pratinjau dan favicon belum ada di Figma, menunggu persetujuan.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
