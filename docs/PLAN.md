@@ -1,6 +1,8 @@
 # Plan website portfolio Agastya Tristan
 
-Status: **menunggu ACC**. Belum ada kode tampilan yang dibuat. Isi repo saat ini hanya scaffold Next.js dan dokumen ini.
+Status: **plan di-ACC 27 Desember 2026**. Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
+
+Progress harian ada di [PROGRESS.md](PROGRESS.md).
 
 ## 1. Tujuan
 
@@ -139,7 +141,7 @@ Diambil dari GitHub dan data portfolio lama Anda. Peran ditulis sesuai kontribus
 
 | # | Project | Jenis | Tahun | Peran | Link |
 |---|---|---|---|---|---|
-| 1 | Cerberus Racing Team ITB Website | Web | 2026 | Developer utama | Repo. Alamat Vercel-nya saat ini 404 |
+| 1 | Cerberus Racing Team ITB Website | Web | 2026 | Developer utama | cerberusracingitb.com |
 | 2 | TEDxITB 9.0 | Web | 2026 | Front end, halaman About dan beberapa bagian lain | tedxitb.id |
 | 3 | Parade Wisuda April 2026 | Web | 2026 | Front end | wispril2026.wisudaitb.id |
 | 4 | Nangor Blast | Game | 2026 | Developer, tim 4 orang (Java Swing) | Repo |
@@ -207,20 +209,23 @@ Setiap langkah berakhir dengan website yang bisa dijalankan dan minimal satu com
 | # | Langkah | Selesai kalau | Commit |
 |---|---|---|---|
 | 0 | Init project, git, remote | Lint dan build lolos (**sudah**) | `chore: init Next.js project with TypeScript and Tailwind` |
-| 1 | Baca panduan Next.js 16 di `node_modules/next/dist/docs`, hapus file contoh, pasang Motion | Build lolos | `chore: remove starter files and add motion` |
-| 2 | Hapus background, konversi WebP, buat pengecekan ukuran | `check:images` lolos dan tepi foto bersih di background gelap | `feat: add optimized photos` dan `test: add image size check` |
-| 3 | Warna, font, navbar, footer, lima halaman kosong | Navigasi jalan di desktop dan mobile | `feat: add theme, navbar and footer` |
-| 4 | Data profil, project, gallery, skill | Tipe data lolos TypeScript | `feat: add portfolio content` |
-| 5 | Home: hero, wordmark pixel, teks berjalan, cuplikan | Tampilan jadi tanpa animasi pun sudah bagus | `feat: add home page` |
-| 6 | Animasi kursor agent | Bisa dilewati, sekali per sesi, mode reduced motion aman | `feat: add agent cursor intro` |
-| 7 | Pop-up detail | Esc, fokus, dan alamat bisa dibagikan | `feat: add detail dialog` |
-| 8 | Project: rak VHS, filter, cover | 11 project tampil dan semua link hidup | `feat: add project shelf` |
-| 9 | Gallery: map bertab | 4 foto tampil dengan data kamera | `feat: add gallery` |
-| 10 | About dan Contact | Dock skill, folder, tombol salin jalan | `feat: add about page` dan `feat: add contact page` |
-| 11 | SEO, gambar preview saat link dibagikan, favicon, performa | Lighthouse minimal 90 untuk performa mobile dan 95 untuk aksesibilitas | `perf: ...` dan `feat: add metadata` |
-| 12 | Cek akhir di 375, 768, dan 1440 px, README | Tidak ada error console dan tidak ada scroll samping | `fix: ...` dan `docs: add README` |
+| 1 | **Desain Figma**: warna, huruf, komponen, lima halaman desktop, versi mobile, pop-up, dan alur animasi | **Desain di-ACC** | `docs: add Figma design reference` |
+| 2 | Baca panduan Next.js 16 di `node_modules/next/dist/docs`, hapus file contoh, pasang Motion | Build lolos | `chore: remove starter files and add motion` |
+| 3 | Hapus background, konversi WebP, buat pengecekan ukuran | `check:images` lolos dan tepi foto bersih di background gelap | `feat: add optimized photos` dan `test: add image size check` |
+| 4 | Warna, font, navbar, footer, lima halaman kosong | Navigasi jalan di desktop dan mobile | `feat: add theme, navbar and footer` |
+| 5 | Data profil, project, gallery, skill | Tipe data lolos TypeScript | `feat: add portfolio content` |
+| 6 | Home: hero, wordmark pixel, teks berjalan, cuplikan | Tampilan jadi tanpa animasi pun sudah bagus | `feat: add home page` |
+| 7 | Animasi kursor agent | Bisa dilewati, sekali per sesi, mode reduced motion aman | `feat: add agent cursor intro` |
+| 8 | Pop-up detail | Esc, fokus, dan alamat bisa dibagikan | `feat: add detail dialog` |
+| 9 | Project: rak VHS, filter, cover | 11 project tampil dan semua link hidup | `feat: add project shelf` |
+| 10 | Gallery: map bertab | 4 foto tampil dengan data kamera | `feat: add gallery` |
+| 11 | About dan Contact | Dock skill, folder, tombol salin jalan | `feat: add about page` dan `feat: add contact page` |
+| 12 | SEO, gambar preview saat link dibagikan, favicon, performa | Lighthouse minimal 90 untuk performa mobile dan 95 untuk aksesibilitas | `perf: ...` dan `feat: add metadata` |
+| 13 | Cek akhir di 375, 768, dan 1440 px, README | Tidak ada error console dan tidak ada scroll samping | `fix: ...` dan `docs: add README` |
 
-Setelah langkah 5 dan 8 saya kirim screenshot dulu supaya arah visual bisa dikoreksi sebelum lanjut.
+File desain: https://www.figma.com/design/5JVOQJRBhWcNNmUtRqkNdP
+
+Langkah 2 dan seterusnya menunggu ACC desain. Setelah langkah 6 (Home) dan 9 (Project) saya kirim screenshot supaya hasilnya bisa dicocokkan dengan Figma.
 
 ## 9. Aturan commit
 
@@ -235,6 +240,7 @@ Format: `<jenis>: <ringkasan singkat>` dalam bahasa Inggris. Jenis yang dipakai:
 | Daftar project | 11 project di bagian 5 |
 | Bahasa website | Inggris penuh, termasuk stiker dan teks berjalan |
 | Lokasi | Bandung, mengikuti profil GitHub (pilihan saya, bisa dikoreksi) |
-| Link Cerberus | Ke repo GitHub sampai ada alamat live yang aktif (pilihan saya, bisa dikoreksi) |
+| Link Cerberus | https://cerberusracingitb.com/ |
+| Urutan kerja | Desain Figma dulu, di-ACC, baru coding |
 
 Catatan: nomor telepon dan email akan terlihat publik, di website maupun di repo yang juga publik.
