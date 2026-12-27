@@ -1,0 +1,303 @@
+/* Phones stack the folders with tabs on top. Wider screens file them side by side with tabs on the right. */
+.gallery {
+  overflow: clip;
+}
+
+.gallery-side {
+  padding: 3.5rem 1.25rem 5rem;
+}
+
+.gallery-heading {
+  position: relative;
+  width: fit-content;
+  font-size: var(--text-heading-small);
+  line-height: 0.9;
+}
+
+.gallery-heading-cursor {
+  position: absolute;
+  top: 75%;
+  left: 100%;
+}
+
+.gallery-summary {
+  display: none;
+}
+
+.folder {
+  position: relative;
+}
+
+.folder-link {
+  position: relative;
+  display: block;
+  height: 7rem;
+  background: var(--folder);
+  color: var(--color-night);
+  -webkit-tap-highlight-color: transparent;
+}
+
+.folder[data-open] .folder-link {
+  height: 30rem;
+}
+
+.folder-link:focus-visible {
+  z-index: 1;
+  outline-offset: -6px;
+  outline-color: var(--color-night);
+}
+
+.folder-title {
+  position: absolute;
+  top: 1.875rem;
+  left: 1.25rem;
+  font-family: var(--font-display);
+  font-size: var(--text-line);
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.folder[data-open] .folder-title {
+  transform: translateY(-1rem);
+}
+
+.folder-window {
+  position: absolute;
+  inset: 4.5rem 1.25rem 1.625rem;
+  overflow: hidden;
+}
+
+.folder-photo {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 23.875rem;
+  max-width: none;
+  object-fit: cover;
+  opacity: 0;
+  visibility: hidden;
+}
+
+.folder[data-open] .folder-photo {
+  opacity: 1;
+  visibility: visible;
+}
+
+.folder-tab {
+  --step: 6px;
+  position: absolute;
+  bottom: calc(100% - 1px);
+  left: var(--tab-left);
+  display: flex;
+  width: 6.875rem;
+  height: 1.5rem;
+  align-items: center;
+  justify-content: center;
+  background: var(--folder);
+  clip-path: polygon(
+    0 100%,
+    0 calc(var(--step) * 3),
+    var(--step) calc(var(--step) * 3),
+    var(--step) calc(var(--step) * 2),
+    calc(var(--step) * 2) calc(var(--step) * 2),
+    calc(var(--step) * 2) var(--step),
+    calc(var(--step) * 3) var(--step),
+    calc(var(--step) * 3) 0,
+    calc(100% - var(--step) * 3) 0,
+    calc(100% - var(--step) * 3) var(--step),
+    calc(100% - var(--step) * 2) var(--step),
+    calc(100% - var(--step) * 2) calc(var(--step) * 2),
+    calc(100% - var(--step)) calc(var(--step) * 2),
+    calc(100% - var(--step)) calc(var(--step) * 3),
+    100% calc(var(--step) * 3),
+    100% 100%
+  );
+}
+
+.folder-tab-text {
+  font-size: var(--text-label);
+  font-weight: 600;
+  line-height: 1;
+  white-space: nowrap;
+}
+
+.folder-tab-title {
+  display: none;
+}
+
+.folder:nth-child(4n + 1) {
+  --tab-left: 7.7%;
+  --tab-top: 8.5%;
+}
+
+.folder:nth-child(4n + 2) {
+  --tab-left: 59%;
+  --tab-top: 30%;
+}
+
+.folder:nth-child(4n + 3) {
+  --tab-left: 33%;
+  --tab-top: 52%;
+}
+
+.folder:nth-child(4n) {
+  --tab-left: 66%;
+  --tab-top: 18%;
+}
+
+@media (width >= 48rem) {
+  .gallery {
+    display: grid;
+    grid-template-columns: 8.5rem 1fr;
+    height: calc(100svh - var(--navbar));
+    min-height: 34rem;
+  }
+
+  .gallery-side {
+    display: flex;
+    flex-direction: column;
+    justify-content: space-between;
+    padding: 2.5rem 1.25rem 2.375rem;
+  }
+
+  .gallery-heading {
+    align-self: center;
+    font-size: clamp(6rem, 16svh, 9rem);
+    line-height: 0.8;
+  }
+
+  .gallery-heading-text,
+  .gallery-summary,
+  .folder-title,
+  .folder-tab-text {
+    writing-mode: vertical-rl;
+    rotate: 180deg;
+  }
+
+  .gallery-heading-text {
+    display: block;
+  }
+
+  .gallery-heading-cursor {
+    top: calc(100% + 0.5rem);
+    left: 25%;
+  }
+
+  .gallery-summary {
+    display: block;
+    align-self: flex-end;
+    color: var(--color-dusk);
+    font-size: var(--text-small);
+  }
+
+  .folders {
+    display: flex;
+    margin-right: 3.125rem;
+    container-type: inline-size;
+  }
+
+  .folder {
+    z-index: calc(50 - var(--order));
+    min-width: 0;
+    flex: 1 1 0;
+  }
+
+  .folder[data-open] {
+    flex-grow: 3;
+  }
+
+  .folder-link,
+  .folder[data-open] .folder-link {
+    height: 100%;
+    box-shadow: 6px 0 rgb(0 0 0 / 0.35);
+  }
+
+  .folder-title {
+    top: auto;
+    bottom: 2.375rem;
+    left: clamp(1rem, 2.75vw, 2.5rem);
+    font-size: clamp(3rem, min(11.5svh, 6.7vw), 6rem);
+    line-height: 0.8;
+  }
+
+  .folder[data-open] .folder-title {
+    opacity: 0;
+    transform: none;
+  }
+
+  .folder-window {
+    inset: 1.25rem;
+  }
+
+  /* Already as wide as the open folder, so it does not stretch while the folder does. */
+  .folder-photo {
+    width: calc(100cqw * 3 / (var(--count) + 2) - 2.5rem);
+    height: 100%;
+  }
+
+  .folder-tab {
+    --step: 11px;
+    top: var(--tab-top);
+    bottom: auto;
+    left: calc(100% - 1px);
+    width: 2.75rem;
+    height: 12.5rem;
+    clip-path: polygon(
+      0 0,
+      var(--step) 0,
+      var(--step) var(--step),
+      calc(var(--step) * 2) var(--step),
+      calc(var(--step) * 2) calc(var(--step) * 2),
+      calc(var(--step) * 3) calc(var(--step) * 2),
+      calc(var(--step) * 3) calc(var(--step) * 3),
+      100% calc(var(--step) * 3),
+      100% calc(100% - var(--step) * 3),
+      calc(var(--step) * 3) calc(100% - var(--step) * 3),
+      calc(var(--step) * 3) calc(100% - var(--step) * 2),
+      calc(var(--step) * 2) calc(100% - var(--step) * 2),
+      calc(var(--step) * 2) calc(100% - var(--step)),
+      var(--step) calc(100% - var(--step)),
+      var(--step) 100%,
+      0 100%
+    );
+  }
+
+  .folder[data-open] .folder-tab-title {
+    display: inline;
+  }
+}
+
+@media (width >= 64rem) {
+  .gallery {
+    grid-template-columns: 11.875rem 1fr;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .folder,
+  .folder-link,
+  .folder-title {
+    transition:
+      flex-grow 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      height 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.15s;
+  }
+
+  .folder {
+    transition-property: flex-grow;
+  }
+
+  .folder-photo {
+    transform: translateY(14%);
+    transition:
+      transform 0.35s cubic-bezier(0.2, 0.8, 0.2, 1),
+      opacity 0.2s,
+      visibility 0.2s;
+  }
+
+  .folder[data-open] .folder-photo {
+    transform: none;
+  }
+}

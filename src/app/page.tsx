@@ -1,3 +1,4 @@
+import { Gallery } from "@/components/gallery";
 import { Hero } from "@/components/hero";
 import { ProjectShelf } from "@/components/project-shelf";
 import { SectionCursor } from "@/components/section-cursor";
@@ -24,12 +25,7 @@ export default function Home() {
           }
         />
       </section>
-      <section id="gallery" aria-labelledby="gallery-title" className="min-h-svh bg-hill px-5 py-14 md:px-15">
-        <h2 id="gallery-title" className={heading}>
-          Gallery
-          <SectionCursor label="photo" tone="bone" />
-        </h2>
-      </section>
+      <Gallery />
       <section id="contact" aria-labelledby="contact-title" className="min-h-svh px-5 py-14 md:px-15">
         <h2 id="contact-title" className={heading}>
           Say hi
