@@ -12,7 +12,7 @@ Website portfolio pribadi Agastya Tristan. Next.js 16.5 (App Router), React 19, 
 
 ## Gerbang ACC
 
-Jangan menulis kode tampilan sebelum desain Figma di-ACC user. Status ACC tercatat di `docs/PROGRESS.md`.
+Desain Figma sudah di-ACC user. Tampilan yang belum ada di Figma perlu desain dan ACC dulu. Status ACC tercatat di `docs/PROGRESS.md`.
 
 ## Perintah
 
@@ -21,6 +21,7 @@ Jangan menulis kode tampilan sebelum desain Figma di-ACC user. Status ACC tercat
 | `npm run dev` | Server lokal di port 3000 |
 | `npm run lint` | ESLint |
 | `npm run build` | Build produksi, sekaligus cek tipe |
+| `npm run check:images` | Gagal kalau ada foto selain WebP atau di atas 500 KB |
 
 Jalankan `lint` dan `build` sebelum commit yang menyentuh kode.
 
