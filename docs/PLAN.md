@@ -54,20 +54,20 @@ Semua font dimuat lewat `next/font`, jadi tidak ada request ke Google saat websi
 
 ### Animasi "swarm rebuild"
 
-Layar dibuka seperti kanvas Figma: Home, About, History, Project, Gallery, dan Contact berjajar, isinya masih berserakan. Kawanan kursor memasang semuanya, lalu kamera masuk ke Home.
+Hanya Home yang dirangkai, langsung di ukuran asli, sekitar 2 detik:
 
 ```text
- 0,0 - 3,3 detik  24 kursor (12 di HP) memungut potongan dan memasangnya, semua layar terisi bersamaan
- 3,3 - 3,5 detik  jeda sebentar, seluruh website terlihat jadi
- 3,5 - 4,5 detik  kamera masuk ke Home, kursor lain menyebar keluar
+ 0,0 - 0,6 detik  kursor photo menarik foto van dari kartu kecil sampai memenuhi layar
+ 0,2 - 1,6 detik  kursor lain membawa masuk nama, logo, menu, kalimat, tombol, dan teks berjalan dari segala arah
+ sampai 2,0 detik kursor yang selesai keluar, dua kursor tetap tinggal
 ```
 
-Label kursor: `layout`, `type`, `color`, `photo`. Potongannya disalin dari section asli, jadi selalu sama dengan isi website.
+Satu potongan dibawa satu kursor: 13 di laptop, 9 di HP. Label kursor: `layout`, `type`, `color`, `photo`.
 
 Aturannya:
 
-- Berjalan sekitar 4,5 detik, setiap kali halaman dimuat, termasuk reload. Reload selalu mulai lagi dari atas. Link ke section atau pop-up dan tombol kembali langsung ke tempatnya.
-- Ada tombol "Skip intro". Klik, scroll, atau tombol keyboard apa pun juga langsung menyelesaikannya.
+- Berjalan setiap kali halaman dimuat, termasuk reload. Reload selalu mulai lagi dari atas. Link ke section atau pop-up dan tombol kembali langsung ke tempatnya.
+- Klik, scroll, atau tombol keyboard apa pun langsung menyelesaikannya. Tombol Skip tidak ada karena animasinya singkat.
 - Isi halaman sudah ada di HTML sejak awal, jadi mesin pencari dan pembaca layar tidak menunggu animasi.
 - Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di section lain hanya muncul satu kursor kecil di judul.
 - Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.

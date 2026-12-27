@@ -60,6 +60,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
   - Rak project bergulir ke samping, kaset naik satu per satu saat pertama terlihat, dan kaset terbuka saat hover. Di HP ketukan pertama membuka kaset, ketukan kedua membuka detail. Seret dengan mouse diganti geser trackpad serta tombol panah.
   - Rak project berputar tanpa ujung di kedua arah. Kaset yang lewat dipindahkan ke sisi lain di luar layar, posisi scroll tidak diubah supaya momentum tidak putus. Hasil filter yang muat di satu layar tetap diam di tengah. Dicek di 375, 1470, dan 1920 px.
   - Animasi pembuka diganti menjadi swarm rebuild: 24 kursor (12 di HP) merangkai keenam layar website di satu kanvas, lalu kamera masuk ke Home, total 4,5 detik. Dicek di 320, 375, 768, 1024, dan 1470 px, termasuk melewati di awal, tengah, dan akhir lewat klik, scroll, keyboard, tombol Skip, dan ubah ukuran jendela. Gerakan stabil 60 fps, juga dengan CPU diperlambat 4 kali. Lighthouse HP 97 dan 98 untuk performa, 100 untuk nilai lain. Atas permintaan Agas animasi diputar di setiap muat ulang, bukan sekali per sesi.
+  - Lalu disederhanakan atas permintaan Agas: hanya Home yang dirangkai, 13 kursor (9 di HP), sekitar 2 detik. Kanvas berisi semua layar dihapus.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
