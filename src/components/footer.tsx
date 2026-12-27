@@ -11,7 +11,7 @@ const links = [
 export function Footer() {
   return (
     <footer className="bg-night px-5 pt-7.5 pb-8.5 md:px-12 md:pt-11 md:pb-10">
-      <div className="flex flex-col gap-7 md:flex-row md:items-center md:justify-between">
+      <div className="flex flex-col gap-7 lg:flex-row lg:items-center lg:justify-between">
         <div className="flex items-start gap-3 md:items-center md:gap-4">
           <Wordmark name="agastya" className="w-[180px] md:w-[225px]" />
           <Wordmark name="tristan" className="w-[153px] md:w-[191px]" />
