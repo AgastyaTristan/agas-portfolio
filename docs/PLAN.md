@@ -22,7 +22,7 @@ Selesai berarti:
 | 1. Délavé (map bertab) | Gallery | Strip foto vertikal dengan tab map yang bisa dibuka |
 | 4. About me (folder macOS) | About dan Contact | Foto tanpa background, judul seperti teks terseleksi, dock ikon skill, folder, menu klik kanan |
 
-Nomor 2 disebut jelas di permintaan. Nomor 1 untuk Gallery adalah tafsiran saya dari "gambar satu lagi". Tolong koreksi kalau salah.
+Pembagian untuk Project dan Gallery sudah dikonfirmasi.
 
 ## 3. Arah desain
 
@@ -151,7 +151,7 @@ Diambil dari GitHub dan data portfolio lama Anda. Peran ditulis sesuai kontribus
 | 10 | Teaser Aku Masuk ITB 2026 | Video | 2026 | Videografer dan dekorasi | Instagram Reel |
 | 11 | Teaser Parade Wisuda Oktober 2025 | Video | 2025 | Ide dan videografer | Instagram Reel |
 
-Tidak dimasukkan: modul GDGOC, portfolio lama, tugas KIPP, `project-adis`, tugas C IF1210, dan DATATERA (repo private). Bilang saja kalau ada yang ingin ditampilkan.
+Daftar ini sudah dikonfirmasi. Tidak dimasukkan: modul GDGOC, portfolio lama, tugas KIPP, `project-adis`, tugas C IF1210, dan DATATERA (repo private).
 
 Cover project web dan game memakai screenshot aslinya. Cover video memakai frame teaser. Kalau Instagram tidak bisa diakses, saya buatkan cover tipografi sampai Anda mengirim gambarnya.
 
@@ -226,11 +226,15 @@ Setelah langkah 5 dan 8 saya kirim screenshot dulu supaya arah visual bisa dikor
 
 Format: `<jenis>: <ringkasan singkat>` dalam bahasa Inggris. Jenis yang dipakai: `feat`, `fix`, `docs`, `style`, `refactor`, `perf`, `test`, `chore`. Satu commit untuk satu perubahan.
 
-## 10. Yang perlu Anda putuskan
+## 10. Keputusan
 
-1. **Referensi Gallery.** Benar memakai gambar 1 (map bertab Délavé)?
-2. **Daftar project.** Ada yang perlu ditambah atau dibuang? LinkedIn meminta login, jadi isinya belum terbaca. Apakah Cerberus punya alamat live yang benar?
-3. **Bio.** Portfolio lama menulis dua jurusan berbeda: "Electrical & Computer Engineering" dan "Information Systems and Technology". Lokasinya juga dua: Jakarta Selatan dan Bandung. Mana yang dipakai?
-4. **Bahasa website.** Usulan saya bahasa Inggris, dengan sentuhan kata Indonesia di stiker dan teks berjalan.
+| Hal | Keputusan |
+|---|---|
+| Gaya Gallery | Map bertab Délavé |
+| Jurusan | Sistem dan Teknologi Informasi ITB, ditulis "Information Systems and Technology" |
+| Daftar project | 11 project di bagian 5 |
+| Bahasa website | Inggris penuh, termasuk stiker dan teks berjalan |
+| Lokasi | Bandung, mengikuti profil GitHub (pilihan saya, bisa dikoreksi) |
+| Link Cerberus | Ke repo GitHub sampai ada alamat live yang aktif (pilihan saya, bisa dikoreksi) |
 
 Catatan: nomor telepon dan email akan terlihat publik, di website maupun di repo yang juga publik.
