@@ -5,7 +5,9 @@
  */
 export const introScript = `(function () {
   try {
-    if (sessionStorage.getItem("intro") || location.hash || location.search) return;
+    if (sessionStorage.getItem("intro")) return;
+    if (location.hash && location.hash !== "#home") return;
+    if (new URLSearchParams(location.search).has("open")) return;
     if (matchMedia("(prefers-reduced-motion: reduce)").matches) return;
     sessionStorage.setItem("intro", "seen");
     var root = document.documentElement;
