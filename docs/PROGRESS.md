@@ -7,7 +7,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | # | Langkah | Status |
 |---|---|---|
 | 0 | Init project, git, remote | Selesai |
-| 1 | Desain Figma | Dikerjakan, menunggu ACC setelah selesai |
+| 1 | Desain Figma | Selesai, menunggu ACC |
 | 2 | Bersihkan starter, pasang Motion | Belum |
 | 3 | Foto WebP dan pengecekan ukuran | Belum |
 | 4 | Tema, navbar, footer | Belum |
@@ -29,9 +29,12 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Tiga commit pertama di-push ke `main`.
 - File Figma dibuat: https://www.figma.com/design/5JVOQJRBhWcNNmUtRqkNdP
 - `CLAUDE.md` dan catatan di vault Obsidian dibuat.
+- Desain Figma selesai dan sudah dicek lewat screenshot: Foundations, lima halaman desktop (1440 px), pop-up project dan foto, tujuh layar mobile (390 px), dan storyboard animasi pembuka.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
+- Huruf judul memakai Jersey 10. Pixelify Sans dicoba dulu, tetapi huruf B dan G sulit dibedakan ("Bandung" terbaca "Gandung").
+- Gallery di mobile ditumpuk ke bawah selebar layar, supaya foto tidak terpotong jadi strip sempit.
 - Link Cerberus memakai https://cerberusracingitb.com/ karena alamat Vercel lamanya 404.
 
 **Temuan**
@@ -39,3 +42,8 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Belum diuji apakah Vercel bisa mengimpor repo SHA-256. Cek ini sebelum langkah deploy.
 - Vision bawaan macOS bisa memotong background Photo1 dengan bersih. Potongan Photo2 ikut membawa taplak meja, jadi Photo2 dipakai utuh.
 - Gallery4 perlu target ukuran file (`cwebp -size`), karena kualitas 72 masih 964 KB.
+
+**Menunggu dari Agas**
+- ACC desain Figma.
+- Judul foto: "Good boy", "Red horns", "Kecak at dusk", dan "The council" masih usulan.
+- Gambar teaser untuk empat project video. Sampai ada, sampulnya hanya tipografi.

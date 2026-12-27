@@ -47,7 +47,7 @@ Kontras teks dicek minimal 4,5:1.
 ### Huruf
 
 - **Wordmark "Agastya Tristan"**: campuran script dan huruf tebal yang diubah jadi pixel, dibuat khusus sebagai SVG. Ini elemen paling menonjol di website.
-- **Judul halaman**: Pixelify Sans.
+- **Judul halaman**: Jersey 10. Menggantikan Pixelify Sans, yang huruf B dan G-nya sulit dibedakan.
 - **Teks isi dan label**: Familjen Grotesk.
 
 Semua font dimuat lewat `next/font`, jadi tidak ada request ke Google saat website dibuka.
