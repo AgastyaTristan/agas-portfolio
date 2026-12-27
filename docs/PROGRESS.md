@@ -16,7 +16,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 7 | Animasi kursor agent | Selesai |
 | 8 | Pop-up detail | Selesai |
 | 9 | Project | Selesai |
-| 10 | Gallery | Belum |
+| 10 | Gallery | Selesai |
 | 11 | About dan Contact | Belum |
 | 12 | SEO dan performa | Belum |
 | 13 | Cek akhir dan README | Belum |
@@ -50,6 +50,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Perbaikan setelah langkah 7: kursor type ketiga yang tertinggal setelah intro disembunyikan, intro tetap tampil di tautan `?utm_…`, dan halaman tidak lagi bisa digeser ke samping di lebar 320 dan 768 px.
 - Langkah 8: pop-up detail untuk project dan foto. Esc, klik di luar, tombol Back, panah kiri dan kanan, fokus kembali ke item asal, dan alamat ?open=<slug> sudah dicek
 - Langkah 9: rak project berisi 11 kaset dengan filter, seret, tombol panah, dan keyboard. Tujuh link web dan GitHub menjawab 200; empat link Instagram belum bisa dipastikan dari skrip
+- Langkah 10: gallery empat map. Foto muncul saat hover, fokus keyboard, atau ketukan pertama; ketukan kedua membuka pop-up. Foto baru cukup ditambah di src/data/photos.ts
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
