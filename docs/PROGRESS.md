@@ -7,7 +7,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | # | Langkah | Status |
 |---|---|---|
 | 0 | Init project, git, remote | Selesai |
-| 1 | Desain Figma | Selesai, menunggu ACC |
+| 1 | Desain Figma | Revisi 1 selesai, menunggu ACC |
 | 2 | Bersihkan starter, pasang Motion | Belum |
 | 3 | Foto WebP dan pengecekan ukuran | Belum |
 | 4 | Tema, navbar, footer | Belum |
@@ -29,12 +29,19 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Tiga commit pertama di-push ke `main`.
 - File Figma dibuat: https://www.figma.com/design/5JVOQJRBhWcNNmUtRqkNdP
 - `CLAUDE.md` dan catatan di vault Obsidian dibuat.
-- Desain Figma selesai dan sudah dicek lewat screenshot: Foundations, lima halaman desktop (1440 px), pop-up project dan foto, delapan layar mobile (390 px), dan storyboard animasi pembuka.
+- Desain Figma versi pertama selesai: lima halaman desktop, delapan layar mobile, pop-up, dan storyboard.
+- Revisi 1 dari Agas selesai dan dicek lewat screenshot:
+  - Lima halaman digabung jadi satu halaman dengan lima section, desktop dan mobile.
+  - "Agastya Tristan" dan logo "AT" dibuat ulang dari satu huruf script.
+  - Gallery tertutup secara bawaan. Foto muncul saat hover, atau ketukan di mobile.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
 - Huruf judul memakai Jersey 10. Pixelify Sans dicoba dulu, tetapi huruf B dan G sulit dibedakan ("Bandung" terbaca "Gandung").
-- Gallery di mobile ditumpuk ke bawah selebar layar, supaya foto tidak terpotong jadi strip sempit.
+- Cuplikan project, foto, dan kontak di Home dihapus karena section aslinya ada di halaman yang sama.
+- Photo2 dan cerita fotografi masuk ke folder Photography di About. Di mobile tetap tampil langsung.
+- Gallery di mobile memakai map yang ditumpuk ke bawah. Ketukan pertama membuka map, ketukan pada foto membuka pop-up.
+- Pita teks berjalan berubah dari merah ke kuning supaya tidak menyatu dengan panel merah About.
 - Link Cerberus memakai https://cerberusracingitb.com/ karena alamat Vercel lamanya 404.
 
 **Temuan**
@@ -44,7 +51,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Gallery4 perlu target ukuran file (`cwebp -size`), karena kualitas 72 masih 964 KB.
 
 **Menunggu dari Agas**
-- ACC desain Figma.
+- ACC desain Figma revisi 1.
 - Tombol "View the code" hanya dipasang untuk project yang repo-nya publik. Cerberus tidak punya repo publik di akun Agas.
 - Judul foto: "Good boy", "Red horns", "Kecak at dusk", dan "The council" masih usulan.
 - Gambar teaser untuk empat project video. Sampai ada, sampulnya hanya tipografi.

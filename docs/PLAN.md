@@ -1,6 +1,6 @@
 # Plan website portfolio Agastya Tristan
 
-Status: **plan di-ACC 27 Desember 2026**. Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
+Status: **plan di-ACC 27 Desember 2026**, lalu direvisi di hari yang sama menjadi satu halaman. Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
 
 Progress harian ada di [PROGRESS.md](PROGRESS.md).
 
@@ -10,7 +10,7 @@ Website portfolio pribadi bertema gelap dengan rasa *culture* (rak piringan hita
 
 Selesai berarti:
 
-- Lima halaman (Home, About, Project, Gallery, Contact) berjalan di desktop dan mobile.
+- Satu halaman dengan lima section (Home, About, Project, Gallery, Contact) berjalan di desktop dan mobile.
 - Setiap project dan foto punya animasi scroll, animasi hover, dan pop-up detail.
 - Semua foto berformat WebP dan tidak ada yang lebih dari 500 KB.
 - `lint`, `build`, dan pengecekan ukuran gambar lolos.
@@ -21,7 +21,7 @@ Selesai berarti:
 |---|---|---|
 | 3. Han's Portfolio (rak vinyl) | Tema utama dan Home | Tulisan pixel besar di atas foto penuh, stiker oval, teks berjalan, kursor dan garis penghubung |
 | 2. Akira Kurosawa (kaset VHS) | Project | Deretan punggung kaset, kaset tengah terbuka jadi cover, filter di atas |
-| 1. Délavé (map bertab) | Gallery | Strip foto vertikal dengan tab map yang bisa dibuka |
+| 1. Délavé (map bertab) | Gallery | Map berwarna bertab yang tertutup, terbuka saat hover |
 | 4. About me (folder macOS) | About dan Contact | Foto tanpa background, judul seperti teks terseleksi, dock ikon skill, folder, menu klik kanan |
 
 Pembagian untuk Project dan Gallery sudah dikonfirmasi.
@@ -46,8 +46,8 @@ Kontras teks dicek minimal 4,5:1.
 
 ### Huruf
 
-- **Wordmark "Agastya Tristan"**: campuran script dan huruf tebal yang diubah jadi pixel, dibuat khusus sebagai SVG. Ini elemen paling menonjol di website.
-- **Judul halaman**: Jersey 10. Menggantikan Pixelify Sans, yang huruf B dan G-nya sulit dibedakan.
+- **Wordmark "Agastya Tristan"**: satu huruf script tebal (Snell Roundhand Black) yang diubah jadi pixel, disimpan sebagai SVG. Kedua kata dan logo "AT" memakai huruf yang sama. Ini elemen paling menonjol di website.
+- **Judul section**: Jersey 10. Menggantikan Pixelify Sans, yang huruf B dan G-nya sulit dibedakan.
 - **Teks isi dan label**: Familjen Grotesk.
 
 Semua font dimuat lewat `next/font`, jadi tidak ada request ke Google saat website dibuka.
@@ -65,62 +65,69 @@ Beberapa kursor berlabel masuk ke layar dan membangun Home di depan pengunjung:
 
 Aturannya:
 
-- Berjalan sekitar 4 detik, hanya di Home, dan sekali per sesi browser.
+- Berjalan sekitar 4 detik, hanya saat halaman pertama dibuka, dan sekali per sesi browser.
 - Ada tombol "Lewati". Klik, scroll, atau tombol keyboard apa pun juga langsung menyelesaikannya.
 - Isi halaman sudah ada di HTML sejak awal, jadi mesin pencari dan pembaca layar tidak menunggu animasi.
-- Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di halaman lain hanya muncul satu kursor kecil di judul.
+- Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di section lain hanya muncul satu kursor kecil di judul.
 - Mobile memakai dua kursor. Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.
 
-## 4. Halaman
+## 4. Isi halaman
 
 ### Navbar dan footer
 
-- Navbar: Home, About, Project, Gallery, Contact. Halaman aktif diberi blok seleksi biru. Di mobile menjadi menu layar penuh.
+- Navbar: Home, About, Project, Gallery, Contact. Section aktif diberi blok seleksi biru. Di mobile menjadi menu layar penuh.
 - Footer: teks berjalan, link sosial, kredit gambar, dan tahun.
 
-### Home (`/`)
+Seluruh isi ada di satu alamat, `/`. Menu navbar menggulir ke section-nya, dan alamat berubah menjadi `/#about`, `/#project`, `/#gallery`, atau `/#contact`. Blok biru di navbar pindah mengikuti section yang sedang dilihat.
 
 ```text
 +--------------------------------------------------+
-| AT      Home  About  Project  Gallery  Contact   |
-|                                                  |
-|   (stiker)    foto Hero kombi, layar penuh       |
-|        A g a s t y a                             |
-|             T r i s t a n        [kursor: type]  |
-|   [kursor: photo]        foto Agas tanpa bg      |
-|  Web developer dan fotografer, Bandung           |
+| AT      Home  About  Project  Gallery  Contact   |  navbar menempel
+|  Home     foto kombi, Agastya Tristan, kursor    |
 +--------------------------------------------------+
 | teks berjalan                                    |
-| 3 kaset project pilihan        -> semua project  |
-| strip 4 foto                   -> semua foto     |
-| ajakan kontak                                    |
+| About     foto, bio, dock skill, riwayat         |
+| Project   rak 11 kaset                           |
+| Gallery   4 map tertutup                         |
+| Contact   4 folder kontak                        |
+| footer                                           |
 +--------------------------------------------------+
 ```
 
-### About (`/about`)
+Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus, karena section aslinya sekarang ada di halaman yang sama.
+
+### Home
+
+- Foto Hero layar penuh, tulisan "Agastya Tristan", foto Agas tanpa background, stiker, dan kursor agent.
+- Stiker oval menjadi pintasan ke section lain.
+
+### About
 
 - Foto Photo1 tanpa background di sisi kiri, judul bergaya teks terseleksi, bio singkat.
 - Dock ikon skill yang membesar saat hover, dengan nama skill. Daftarnya dari README profil GitHub Anda: TypeScript, JavaScript, React, Next.js, Tailwind, Three.js, Vite, Node.js, Express, HTML, CSS, Java, Python, Git, Figma, Vercel.
-- Pendidikan dan pengalaman sebagai folder yang bisa dibuka.
-- Photo2 dipakai utuh dengan background aslinya. Dinding hijau, rak buku, dan piringan hitamnya sangat cocok dengan tema.
+- Riwayat dalam tiga folder: Student teams, Study, Photography. Klik folder mengganti isi panel di sebelahnya, jadi halaman tidak memanjang.
+- Photo2 tampil utuh dengan background aslinya di dalam folder Photography.
 
-### Project (`/project`)
+### Project
 
 - Deretan punggung kaset VHS. Scroll menggeser rak, kaset di tengah berputar memperlihatkan cover.
 - Hover: kaset terangkat dan sedikit miring. Klik: pop-up detail.
-- Filter: Semua, Web, Game, Data, Video.
+- Filter: All, Web, Game, Data, Video.
 - Bisa digeser dengan drag, tombol panah, dan keyboard. Di mobile memakai swipe.
 
-### Gallery (`/gallery`)
+### Gallery
 
-- Empat strip foto vertikal bertab seperti map arsip. Strip yang disorot melebar, sisanya merapat.
-- Scroll membuka map satu per satu. Klik membuka foto penuh dengan judul, cerita, dan data kamera.
+- Empat map berwarna yang tertutup. Yang terlihat hanya judul dan tahun di tabnya, tanpa foto.
+- Hover atau fokus keyboard: map melebar dan fotonya muncul, map lain merapat. Kursor pergi: map menutup lagi.
+- Klik saat map terbuka: pop-up dengan foto penuh, cerita, dan data kamera.
+- Mobile tidak punya hover. Ketukan pertama membuka map, ketukan pada foto membuka pop-up.
+- Scroll menggeser map masuk satu per satu dalam keadaan tertutup.
 - Tahun dan kamera diambil dari EXIF asli. Tiga foto memakai Sony A7 II dengan lensa manual (2023 sampai 2024) dan satu foto iPhone 15 Pro (2026).
 - Foto baru cukup ditambah di satu file data.
 
-### Contact (`/contact`)
+### Contact
 
-Empat folder bergaya desktop. Klik kanan atau tombol "Salin" menyalin isinya.
+Empat folder bergaya desktop. Klik kanan atau tombol "Copy" menyalin isinya.
 
 | Kontak | Isi | Link |
 |---|---|---|
@@ -133,7 +140,7 @@ Empat folder bergaya desktop. Klik kanan atau tombol "Salin" menyalin isinya.
 
 - Memakai elemen `<dialog>` bawaan browser: bisa ditutup dengan Esc, klik di luar, atau tombol tutup. Fokus keyboard kembali ke item yang diklik.
 - Ada tombol sebelumnya dan berikutnya.
-- Setiap pop-up punya alamat sendiri, misalnya `/project?open=cerberus`, jadi bisa dibagikan.
+- Setiap pop-up punya alamat sendiri, misalnya `/?open=cerberus`, jadi bisa dibagikan.
 
 ## 5. Daftar project
 
@@ -192,8 +199,8 @@ Hasil uji coba di komputer ini:
 
 ```text
 src/
-  app/            layout, Home, about, project, gallery, contact
-  components/     navbar, footer, dialog, kursor agent, rak kaset, map foto
+  app/            layout dan satu halaman
+  components/     section, navbar, footer, dialog, kursor agent, rak kaset, map foto
   data/           profil, project, gallery, skill, pengalaman
 public/
   images/         semua WebP
@@ -209,17 +216,17 @@ Setiap langkah berakhir dengan website yang bisa dijalankan dan minimal satu com
 | # | Langkah | Selesai kalau | Commit |
 |---|---|---|---|
 | 0 | Init project, git, remote | Lint dan build lolos (**sudah**) | `chore: init Next.js project with TypeScript and Tailwind` |
-| 1 | **Desain Figma**: warna, huruf, komponen, lima halaman desktop, versi mobile, pop-up, dan alur animasi | **Desain di-ACC** | `docs: add Figma design reference` |
+| 1 | **Desain Figma**: warna, huruf, komponen, satu halaman desktop, versi mobile, pop-up, dan alur animasi | **Desain di-ACC** | `docs: add Figma design reference` |
 | 2 | Baca panduan Next.js 16 di `node_modules/next/dist/docs`, hapus file contoh, pasang Motion | Build lolos | `chore: remove starter files and add motion` |
 | 3 | Hapus background, konversi WebP, buat pengecekan ukuran | `check:images` lolos dan tepi foto bersih di background gelap | `feat: add optimized photos` dan `test: add image size check` |
-| 4 | Warna, font, navbar, footer, lima halaman kosong | Navigasi jalan di desktop dan mobile | `feat: add theme, navbar and footer` |
+| 4 | Warna, font, navbar, footer, lima section kosong | Navigasi jalan di desktop dan mobile | `feat: add theme, navbar and footer` |
 | 5 | Data profil, project, gallery, skill | Tipe data lolos TypeScript | `feat: add portfolio content` |
-| 6 | Home: hero, wordmark pixel, teks berjalan, cuplikan | Tampilan jadi tanpa animasi pun sudah bagus | `feat: add home page` |
+| 6 | Home: hero, wordmark pixel, teks berjalan | Tampilan jadi tanpa animasi pun sudah bagus | `feat: add home section` |
 | 7 | Animasi kursor agent | Bisa dilewati, sekali per sesi, mode reduced motion aman | `feat: add agent cursor intro` |
 | 8 | Pop-up detail | Esc, fokus, dan alamat bisa dibagikan | `feat: add detail dialog` |
 | 9 | Project: rak VHS, filter, cover | 11 project tampil dan semua link hidup | `feat: add project shelf` |
-| 10 | Gallery: map bertab | 4 foto tampil dengan data kamera | `feat: add gallery` |
-| 11 | About dan Contact | Dock skill, folder, tombol salin jalan | `feat: add about page` dan `feat: add contact page` |
+| 10 | Gallery: map bertab | Foto hanya muncul saat hover, fokus, atau ketukan, dan data kamera tampil di pop-up | `feat: add gallery` |
+| 11 | About dan Contact | Dock skill, folder, tombol salin jalan | `feat: add about section` dan `feat: add contact section` |
 | 12 | SEO, gambar preview saat link dibagikan, favicon, performa | Lighthouse minimal 90 untuk performa mobile dan 95 untuk aksesibilitas | `perf: ...` dan `feat: add metadata` |
 | 13 | Cek akhir di 375, 768, dan 1440 px, README | Tidak ada error console dan tidak ada scroll samping | `fix: ...` dan `docs: add README` |
 
@@ -235,7 +242,9 @@ Format: `<jenis>: <ringkasan singkat>` dalam bahasa Inggris. Jenis yang dipakai:
 
 | Hal | Keputusan |
 |---|---|
-| Gaya Gallery | Map bertab Délavé |
+| Struktur | Satu halaman dibagi lima section, bukan lima halaman |
+| Gaya Gallery | Map bertab Délavé, foto baru muncul saat hover |
+| Tulisan nama | Satu huruf script untuk seluruh nama |
 | Jurusan | Sistem dan Teknologi Informasi ITB, ditulis "Information Systems and Technology" |
 | Daftar project | 11 project di bagian 5 |
 | Bahasa website | Inggris penuh, termasuk stiker dan teks berjalan |
