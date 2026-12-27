@@ -4,10 +4,12 @@ import { Gallery } from "@/components/gallery";
 import { Hero } from "@/components/hero";
 import { ProjectShelf } from "@/components/project-shelf";
 import { SectionCursor } from "@/components/section-cursor";
+import { SwarmIntro } from "@/components/swarm-intro";
 
 export default function Home() {
   return (
     <>
+      <SwarmIntro />
       <Hero />
       <About />
       <section id="project" aria-labelledby="project-title" className="project py-14 md:py-7">

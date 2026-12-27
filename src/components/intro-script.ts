@@ -1,6 +1,6 @@
 /**
  * Runs in <head> before the first paint. It only marks the page as waiting for the intro,
- * and hero.css hides the hero while that mark is there. Without the mark the finished page shows.
+ * and swarm.css hides the first screen while that mark is there. Without the mark the finished page shows.
  * If the intro never starts, for example because the app script failed, the mark is removed.
  */
 export const introScript = `(function () {

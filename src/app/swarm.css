@@ -1,0 +1,123 @@
+/*
+ * The opening. It applies only while <html> carries data-intro, set by intro-script.ts
+ * and removed by swarm-intro.tsx. The movement itself is in swarm.ts.
+ */
+[data-intro="wait"] .hero-photo::after {
+  position: absolute;
+  inset: 0 0 -1px;
+  background: var(--color-night);
+  content: "";
+}
+
+[data-intro="wait"] :is(header > *, .hero-agastya, .hero-tristan, .hero-foot, .marquee, .swarm-canvas, .swarm-front) {
+  opacity: 0;
+}
+
+[data-intro] {
+  /* The real sections below stay out of the picture when Home is small. */
+  #home ~ * {
+    visibility: hidden;
+  }
+
+  /* The swarm brings its own two, which land on the same spots. */
+  .hero-type-cursor,
+  .hero-photo-cursor {
+    animation: none;
+    opacity: 0;
+  }
+
+  .hero {
+    overflow: visible;
+    pointer-events: none;
+  }
+
+  header {
+    transform-origin: 0 0;
+  }
+}
+
+.swarm-canvas,
+.swarm-front {
+  position: fixed;
+  inset: 0;
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.swarm-canvas {
+  z-index: -1;
+  background: #0f0d14;
+}
+
+.swarm-front {
+  z-index: 51;
+}
+
+.swarm-world {
+  position: absolute;
+  inset: 0;
+  transform-origin: 0 0;
+}
+
+.swarm-sheet {
+  position: absolute;
+  background: var(--color-night);
+  outline: calc(1.5px / var(--scale)) solid var(--color-hill);
+}
+
+.swarm-sheet::before {
+  position: absolute;
+  bottom: calc(100% + 0.4rem / var(--scale));
+  left: 0;
+  color: var(--color-dusk);
+  font-size: calc(0.8rem / var(--scale));
+  font-weight: 600;
+  line-height: 1;
+  content: attr(data-name);
+}
+
+.swarm-copy {
+  position: absolute;
+  overflow: visible;
+  background: none;
+
+  .rack {
+    overflow: visible;
+  }
+
+  .rack-slot .tape {
+    visibility: visible;
+    animation: none;
+  }
+}
+
+.swarm-cursor {
+  position: absolute;
+  top: 0;
+  left: 0;
+  opacity: 0;
+}
+
+/* A phone has no room for twelve labels. One of each is enough. */
+@media (width < 48rem) {
+  .swarm-cursor:nth-child(n + 5) span span {
+    display: none;
+  }
+}
+
+.swarm-skip {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  z-index: 52;
+  padding: 0.5rem 1rem;
+  border: 2px solid var(--color-dusk);
+  background: var(--color-night);
+  font-size: var(--text-label);
+  font-weight: 600;
+}
+
+.swarm-skip:hover {
+  background: var(--color-bone);
+  color: var(--color-night);
+}
