@@ -72,6 +72,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Pita teks berjalan memakai warna panel gelap dengan titik kuning. Versi merah menyatu dengan panel About, versi kuning terlalu ramai.
 - Foto diri di About dan foto di folder Photography tetap dipakai, karena permintaan revisi hanya untuk hero dan Contact.
 - Favicon (kursor kuning) dan gambar pratinjau link (nama pixel di latar gelap) dipakai tanpa desain Figma. Agas menyetujuinya saat meminta merge semua PR.
+- Favicon diganti menjadi tulisan AT seperti di header atas permintaan Agas (28 Desember 2026). Ikon tab sedikit lebih tebal supaya terbaca di ukuran kecil.
 - Link Cerberus memakai https://cerberusracingitb.com/ karena alamat Vercel lamanya 404.
 - Ukuran section, perilaku rak, dan animasi pembuka di website sekarang berbeda dari Figma, atas permintaan langsung Agas. Figma belum disesuaikan.
 
