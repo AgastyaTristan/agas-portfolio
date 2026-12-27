@@ -6,15 +6,40 @@ import { Footer } from "@/components/footer";
 import { introScript } from "@/components/intro-script";
 import { Navbar } from "@/components/navbar";
 import { WordmarkSprite } from "@/components/wordmark";
+import { contacts, profile } from "@/data/profile";
 import "./globals.css";
 
 const jersey = Jersey_10({ weight: "400", subsets: ["latin"], variable: "--font-jersey" });
 const familjen = Familjen_Grotesk({ subsets: ["latin"], variable: "--font-familjen" });
 
+// Vercel sets this while building. Elsewhere the links point at the local server.
+const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+const siteUrl = host ? `https://${host}` : "http://localhost:3000";
+
 export const metadata: Metadata = {
-  title: "Agastya Tristan",
-  description: "Web developer and photographer, studying at ITB in Bandung.",
+  metadataBase: new URL(siteUrl),
+  title: profile.name,
+  description: profile.tagline,
+  alternates: { canonical: "/" },
+  openGraph: {
+    type: "website",
+    url: "/",
+    siteName: profile.name,
+    title: profile.name,
+    description: profile.tagline,
+  },
+  twitter: { card: "summary_large_image" },
 };
+
+/** Tells search engines that the site and these accounts are the same person. */
+const person = JSON.stringify({
+  "@context": "https://schema.org",
+  "@type": "Person",
+  name: profile.name,
+  url: siteUrl,
+  affiliation: { "@type": "CollegeOrUniversity", name: "Institut Teknologi Bandung" },
+  sameAs: [profile.github, contacts.linkedin.href, contacts.instagram.href],
+});
 
 export const viewport: Viewport = {
   themeColor: "#1a1720",
@@ -30,6 +55,7 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: introScript }} />
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: person }} />
       </head>
       <body>
         <WordmarkSprite />

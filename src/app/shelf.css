@@ -23,6 +23,14 @@
   cursor: grabbing;
 }
 
+/* The nine cassette fonts load when the shelf comes near, not with the first screen. */
+@supports (overflow-clip-margin: 1px) {
+  .rack {
+    content-visibility: auto;
+    overflow-clip-margin: 20rem;
+  }
+}
+
 .rack-slot {
   --near: clamp(-1, var(--distance), 1);
   --turn: calc(1 - max(var(--near), -1 * var(--near)));
