@@ -15,7 +15,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 6 | Home | Selesai |
 | 7 | Animasi kursor agent | Selesai |
 | 8 | Pop-up detail | Selesai |
-| 9 | Project | Belum |
+| 9 | Project | Selesai |
 | 10 | Gallery | Belum |
 | 11 | About dan Contact | Belum |
 | 12 | SEO dan performa | Belum |
@@ -49,6 +49,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 7: empat kursor berlabel merangkai Home dalam 4 detik, sekali per sesi. Klik, scroll, tombol keyboard, dan Skip intro sudah dicek bisa mengakhirinya. Setiap judul section punya satu kursor kecil. `prefers-reduced-motion` dicek dengan memalsukan jawabannya di skrip, belum dengan pengaturan sistem sungguhan.
 - Perbaikan setelah langkah 7: kursor type ketiga yang tertinggal setelah intro disembunyikan, intro tetap tampil di tautan `?utm_…`, dan halaman tidak lagi bisa digeser ke samping di lebar 320 dan 768 px.
 - Langkah 8: pop-up detail untuk project dan foto. Esc, klik di luar, tombol Back, panah kiri dan kanan, fokus kembali ke item asal, dan alamat ?open=<slug> sudah dicek
+- Langkah 9: rak project berisi 11 kaset dengan filter, seret, tombol panah, dan keyboard. Tujuh link web dan GitHub menjawab 200; empat link Instagram belum bisa dipastikan dari skrip
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
