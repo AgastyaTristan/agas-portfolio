@@ -1,6 +1,6 @@
 # Plan website portfolio Agastya Tristan
 
-Status: **plan di-ACC 27 Desember 2026**, lalu direvisi tiga kali di hari yang sama (satu halaman; hero, warna, dan Contact; lalu ukuran tulisan hero). Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
+Status: **plan di-ACC 27 Desember 2026**, lalu direvisi tiga kali di hari yang sama (satu halaman; hero, warna, dan Contact; lalu ukuran tulisan hero). **Desain Figma di-ACC 27 Desember 2026.** Coding dimulai dari langkah 2.
 
 Progress harian ada di [PROGRESS.md](PROGRESS.md).
 
@@ -238,7 +238,7 @@ Setiap langkah berakhir dengan website yang bisa dijalankan dan minimal satu com
 
 File desain: https://www.figma.com/design/5JVOQJRBhWcNNmUtRqkNdP
 
-Langkah 2 dan seterusnya menunggu ACC desain. Setelah langkah 6 (Home) dan 9 (Project) saya kirim screenshot supaya hasilnya bisa dicocokkan dengan Figma.
+Desain sudah di-ACC, jadi coding berjalan mulai langkah 2. Setelah langkah 6 (Home) dan 9 (Project) saya kirim screenshot supaya hasilnya bisa dicocokkan dengan Figma.
 
 ## 9. Aturan commit
 
