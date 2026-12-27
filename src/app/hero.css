@@ -1,0 +1,464 @@
+/*
+ * The hero is a size container. On desktop --u is one percent of the 1440 by 828
+ * design frame, fitted inside the screen, so the name never runs into the line below it.
+ */
+.hero {
+  container-type: inline-size;
+}
+
+.hero-photo {
+  position: relative;
+  aspect-ratio: 390 / 540;
+}
+
+.hero-shade {
+  background: linear-gradient(
+    to bottom,
+    rgb(26 23 32 / 0.55),
+    rgb(26 23 32 / 0.36) 40%,
+    rgb(26 23 32 / 0.08) 60%,
+    rgb(26 23 32 / 0.1) 80%,
+    var(--color-night)
+  );
+}
+
+.hero-name {
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+}
+
+.hero-agastya,
+.hero-tristan {
+  position: absolute;
+  display: block;
+}
+
+.hero-agastya {
+  top: 11.3cqw;
+  left: 2cqw;
+  width: 95.9cqw;
+}
+
+.hero-tristan {
+  top: 39cqw;
+  right: 2cqw;
+  width: 81.4cqw;
+}
+
+.hero-type-cursor {
+  top: 103%;
+  left: 73%;
+}
+
+.hero-photo-cursor {
+  --at-line: -48cqw 62cqw;
+  --at-buttons: -12cqw 90cqw;
+  top: 76.9cqw;
+  left: 67.2cqw;
+}
+
+.hero-foot {
+  padding: 0 1.25rem 1.75rem;
+}
+
+@media (width >= 48rem) {
+  .hero {
+    --u: min(1cqw, 1.739cqh);
+    container-type: size;
+    height: calc(100svh - var(--navbar));
+    min-height: 34rem;
+  }
+
+  .hero-photo {
+    position: absolute;
+    inset: 0;
+    aspect-ratio: auto;
+  }
+
+  .hero-shade {
+    background: linear-gradient(
+      to bottom,
+      rgb(26 23 32 / 0.58),
+      rgb(26 23 32 / 0.14) 45%,
+      rgb(26 23 32 / 0.15) 72%,
+      rgb(26 23 32 / 0.92)
+    );
+  }
+
+  .hero-agastya {
+    top: calc(1.53 * var(--u));
+    left: 3rem;
+    width: calc(68.75 * var(--u));
+  }
+
+  .hero-tristan {
+    top: calc(20.76 * var(--u));
+    right: 3rem;
+    width: calc(58.33 * var(--u));
+  }
+
+  .hero-type-cursor {
+    left: 87.9%;
+  }
+
+  .hero-photo-cursor {
+    --at-line: -38cqw 6cqh;
+    --at-buttons: 6cqw 17cqh;
+    top: 72.5cqh;
+    left: 71.5cqw;
+  }
+
+  .hero-foot {
+    position: absolute;
+    inset: auto 0 0;
+    padding: 0 3rem 3.25rem;
+  }
+}
+
+/* Upright tablets: the line and buttons sit below the photo, as on phones. */
+@media (width >= 48rem) and (orientation: portrait) {
+  .hero-photo {
+    bottom: 15rem;
+  }
+
+  .hero-shade {
+    background: linear-gradient(
+      to bottom,
+      rgb(26 23 32 / 0.55),
+      rgb(26 23 32 / 0.2) 40%,
+      rgb(26 23 32 / 0.1) 80%,
+      var(--color-night)
+    );
+  }
+
+  .hero-photo-cursor {
+    top: 50cqh;
+  }
+}
+
+.marquee-track {
+  min-width: 100%;
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .marquee-track {
+    animation: marquee 60s linear infinite;
+  }
+
+  .hero-type-cursor {
+    animation: drift-type 13s ease-in-out 3s infinite;
+  }
+
+  .hero-photo-cursor {
+    animation: drift-photo 17s ease-in-out 6s infinite;
+  }
+
+  .marquee:hover .marquee-track {
+    animation-play-state: paused;
+  }
+}
+
+@keyframes marquee {
+  to {
+    transform: translateX(-100%);
+  }
+}
+
+/* Long rests between short moves. */
+@keyframes drift-type {
+  0%,
+  40%,
+  100% {
+    transform: none;
+  }
+  52%,
+  85% {
+    transform: translate(-1.1rem, 0.8rem);
+  }
+}
+
+@keyframes drift-photo {
+  0%,
+  30%,
+  100% {
+    transform: none;
+  }
+  40%,
+  60% {
+    transform: translate(0.9rem, -1.2rem);
+  }
+  70%,
+  90% {
+    transform: translate(-0.8rem, -0.4rem);
+  }
+}
+
+/*
+ * Intro. Everything below applies only while <html> carries data-intro, set by intro-script.ts
+ * and removed by home-intro.tsx. Every animation ends on the normal styles above.
+ *
+ *   0.0 to 0.8 s  layout drags out the frame, blocks give way to the grey photo
+ *   0.8 to 2.0 s  type writes the name
+ *   2.0 to 3.0 s  color warms the photo from left to right
+ *   3.0 to 4.0 s  photo brings in the line and the buttons
+ */
+@property --typed {
+  syntax: "<percentage>";
+  inherits: true;
+  initial-value: 100%;
+}
+
+.intro-type-cursor {
+  visibility: hidden;
+}
+
+[data-intro] .hero-foot {
+  pointer-events: none;
+}
+
+[data-intro="wait"] .hero-photo::after {
+  position: absolute;
+  inset: 0 0 -1px;
+  background: var(--color-night);
+  content: "";
+}
+
+[data-intro="wait"] :is(.hero-agastya, .hero-tristan, .hero-photo-cursor, .hero-foot) {
+  opacity: 0;
+}
+
+.intro-block {
+  background: var(--color-night);
+  outline: 1px solid var(--color-night);
+  animation: intro-block 0.14s step-end forwards;
+}
+
+.intro-block-lit {
+  animation-name: intro-block-lit;
+}
+
+.intro-frame {
+  animation:
+    intro-frame 0.7s ease-in-out both,
+    intro-hidden 4s 0.8s forwards;
+}
+
+.intro-grey {
+  background: #808080;
+  mix-blend-mode: saturation;
+  animation: intro-grey 1s ease-in-out 2s both;
+}
+
+.intro-edge {
+  animation:
+    intro-hidden 2s,
+    intro-edge 1s ease-in-out 2s both;
+}
+
+[data-intro="play"] {
+  .hero-agastya {
+    animation: write-agastya 0.6s step-end 0.8s both;
+  }
+
+  .hero-tristan {
+    animation: write-tristan 0.6s step-end 1.4s both;
+  }
+
+  .hero-agastya > svg,
+  .hero-tristan > svg {
+    clip-path: inset(-5% calc(100% - var(--typed)) -5% 0);
+  }
+
+  .hero-agastya::after,
+  .hero-tristan::after {
+    position: absolute;
+    top: 8%;
+    left: var(--typed);
+    width: max(3px, 0.35cqw);
+    height: 84%;
+    background: var(--color-mango);
+    content: "";
+    opacity: 0;
+    animation: intro-shown 0.6s 0.8s;
+  }
+
+  .hero-tristan::after {
+    animation-delay: 1.4s;
+  }
+
+  .intro-type-cursor {
+    visibility: visible;
+    left: var(--typed);
+    opacity: 0;
+    animation: intro-shown 0.6s 0.8s;
+  }
+
+  .hero-type-cursor {
+    animation:
+      intro-hidden 1.4s,
+      intro-follow 0.6s 1.4s,
+      intro-settle 0.4s ease-out 2s;
+  }
+
+  .hero-photo-cursor {
+    animation:
+      intro-hidden 3s,
+      intro-carry 1s ease-in-out 3s;
+  }
+
+  .hero-foot > p {
+    animation: intro-rise 0.3s steps(5) 3.2s backwards;
+  }
+
+  .hero-foot > div {
+    animation: intro-rise 0.3s steps(5) 3.55s backwards;
+  }
+}
+
+@keyframes intro-hidden {
+  from,
+  to {
+    opacity: 0;
+  }
+}
+
+@keyframes intro-shown {
+  from,
+  to {
+    opacity: 1;
+  }
+}
+
+@keyframes intro-block {
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-block-lit {
+  0% {
+    background: var(--color-kombi);
+  }
+  to {
+    visibility: hidden;
+  }
+}
+
+@keyframes intro-frame {
+  from {
+    width: 0;
+    height: 0;
+  }
+  to {
+    width: 100%;
+    height: 100%;
+  }
+}
+
+@keyframes intro-grey {
+  from {
+    clip-path: inset(0);
+  }
+  to {
+    clip-path: inset(0 0 0 100%);
+  }
+}
+
+@keyframes intro-edge {
+  from {
+    left: 0;
+  }
+  to {
+    left: 100%;
+  }
+}
+
+/* Stops are where each letter of the wordmark ends. */
+@keyframes write-agastya {
+  0% {
+    --typed: 0%;
+  }
+  10% {
+    --typed: 24%;
+  }
+  25% {
+    --typed: 38%;
+  }
+  40% {
+    --typed: 53%;
+  }
+  55% {
+    --typed: 63%;
+  }
+  70% {
+    --typed: 72%;
+  }
+  85% {
+    --typed: 86%;
+  }
+  100% {
+    --typed: 100%;
+  }
+}
+
+@keyframes write-tristan {
+  0% {
+    --typed: 0%;
+  }
+  10% {
+    --typed: 26%;
+  }
+  25% {
+    --typed: 39%;
+  }
+  40% {
+    --typed: 47%;
+  }
+  55% {
+    --typed: 59%;
+  }
+  70% {
+    --typed: 68%;
+  }
+  85% {
+    --typed: 85%;
+  }
+  100% {
+    --typed: 100%;
+  }
+}
+
+@keyframes intro-follow {
+  from,
+  to {
+    left: var(--typed);
+  }
+}
+
+@keyframes intro-settle {
+  from {
+    left: 100%;
+  }
+}
+
+@keyframes intro-carry {
+  0% {
+    translate: -80cqw 40cqw;
+  }
+  25%,
+  35% {
+    translate: var(--at-line);
+  }
+  62%,
+  70% {
+    translate: var(--at-buttons);
+  }
+}
+
+@keyframes intro-rise {
+  from {
+    opacity: 0;
+    translate: 0 2.5rem;
+  }
+}
