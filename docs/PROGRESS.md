@@ -39,7 +39,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
   - Tujuh warna dibuat lebih kalem di seluruh file. Teks di atas warna aksen selalu gelap.
   - Contact dirancang ulang sebagai kartu pos tanpa foto diri, kontak ditulis 42 px (mobile 26 px) dengan tombol Copy.
   - Storyboard animasi pembuka disesuaikan: layout, type, color, photo.
-- Revisi 3 dari Agas selesai: tulisan hero diperbesar. Nama jadi dua baris, kalimat pembuka 48 ke 64 px, tombol dan menu navbar 16 ke 20 px. Mobile dan storyboard ikut disesuaikan.
+- Revisi 3 dari Agas selesai: tulisan hero diperbesar. Nama jadi dua baris dan menu navbar 16 ke 20 px. Kalimat pembuka dan tombol sempat dibesarkan, lalu dikembalikan ke 48 px dan 16 px atas permintaan Agas. Mobile dan storyboard ikut disesuaikan.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
