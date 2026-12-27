@@ -47,6 +47,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 5: data profil, 11 project, 4 foto, 16 skill, dan riwayat di `src/data`, ikon Devicon di `public/icons`, dan `docs/CREDITS.md`. Data kamera dari EXIF asli. Semua link project membalas 200.
 - Langkah 6: hero foto kombi dengan nama pixel, kalimat pembuka, dua tombol, dua kursor, dan teks berjalan. Posisi di 1440 px sama dengan Figma, dicek juga di 390, 768, dan 1920 px. Teks berjalan diam kalau `prefers-reduced-motion` aktif.
 - Langkah 7: empat kursor berlabel merangkai Home dalam 4 detik, sekali per sesi. Klik, scroll, tombol keyboard, dan Skip intro sudah dicek bisa mengakhirinya. Setiap judul section punya satu kursor kecil. `prefers-reduced-motion` dicek dengan memalsukan jawabannya di skrip, belum dengan pengaturan sistem sungguhan.
+- Perbaikan setelah langkah 7: kursor type ketiga yang tertinggal setelah intro disembunyikan, intro tetap tampil di tautan `?utm_…`, dan halaman tidak lagi bisa digeser ke samping di lebar 320 dan 768 px.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
