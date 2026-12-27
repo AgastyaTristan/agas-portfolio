@@ -1,5 +1,6 @@
 @import "tailwindcss";
 @import "./hero.css" layer(components);
+@import "./detail.css" layer(components);
 
 @theme {
   --color-*: initial;
@@ -47,6 +48,7 @@
   html {
     background: var(--color-night);
     scroll-padding-top: var(--navbar);
+    scrollbar-gutter: stable;
   }
 
   html:has(dialog[open]) {

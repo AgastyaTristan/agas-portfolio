@@ -1,0 +1,111 @@
+/* A full screen sheet on phones, a window over the page from 768 pixels. */
+.detail {
+  width: 100%;
+  max-width: none;
+  height: 100dvh;
+  max-height: none;
+  margin: 0;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  background: var(--color-hill);
+  color: var(--color-bone);
+}
+
+.detail[open] {
+  display: flex;
+  flex-direction: column;
+}
+
+.detail::backdrop {
+  background: rgb(26 23 32 / 0.84);
+}
+
+.photo-detail-image {
+  width: 100%;
+  height: auto;
+}
+
+@media (width >= 48rem) {
+  .detail {
+    width: min(100% - 4rem, 71.25rem);
+    height: fit-content;
+    max-height: calc(100dvh - 5rem);
+    margin: auto;
+    overflow: hidden;
+    border: 3px solid var(--color-bone);
+    box-shadow: 14px 14px 0 rgb(0 0 0 / 0.5);
+  }
+
+  .detail[data-type="photo"] {
+    width: min(100% - 4rem, 66.25rem);
+    height: min(100dvh - 5rem, 56.25rem);
+    border: 0;
+  }
+
+  .photo-detail {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-rows: minmax(0, 1fr);
+    height: 100%;
+    border: 3px solid var(--folder);
+  }
+
+  /* The whole photo, as tall as the window unless that leaves no room for the text. */
+  .photo-detail-image {
+    width: auto;
+    max-width: 38rem;
+    height: 100%;
+    object-fit: cover;
+  }
+}
+
+@media (48rem <= width < 64rem) {
+  .photo-detail-image {
+    max-width: 21rem;
+  }
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .detail,
+  .detail::backdrop {
+    opacity: 0;
+    transition:
+      opacity 0.2s ease-out,
+      translate 0.25s ease-out,
+      display 0.25s allow-discrete,
+      overlay 0.25s allow-discrete;
+  }
+
+  .detail {
+    translate: 0 2rem;
+  }
+
+  .detail[open],
+  .detail[open]::backdrop {
+    opacity: 1;
+    translate: 0 0;
+  }
+
+  @starting-style {
+    .detail[open],
+    .detail[open]::backdrop {
+      opacity: 0;
+    }
+
+    .detail[open] {
+      translate: 0 2rem;
+    }
+  }
+}
+
+/* Dust and scratches for tapes, folders and paper. */
+.wear {
+  position: absolute;
+  inset: 0;
+  background: url("/images/wear.webp") center / 100% 100%;
+  pointer-events: none;
+}
+
+.tape-art {
+  container-type: inline-size;
+}
