@@ -12,7 +12,7 @@ export function SectionCursor(props: Pick<React.ComponentProps<typeof AgentCurso
         whileInView={{ opacity: 1, x: 0, y: 0 }}
         viewport={{ once: true, amount: "all" }}
         transition={{ duration: 0.6, delay: 0.2, ease: "easeOut" }}
-        className="section-cursor absolute top-3/4 left-full"
+        className="absolute top-3/4 left-full"
       >
         <AgentCursor {...props} />
       </motion.span>
