@@ -2,6 +2,8 @@
  * A shelf that scrolls sideways. --turn goes from 0, the spine, to 1, the front cover.
  * The open slot grows by as much as the last one shrinks, so the row keeps its width
  * and the tape under the mouse stays under the mouse.
+ * A looping row sits on a long empty track. project-shelf.tsx moves slots from one end
+ * of the row to the other and sets --start, the empty length before it.
  * Lengths are drawn at desktop size and scaled with --px.
  */
 @property --turn {
@@ -23,32 +25,55 @@
   initial-value: 0px;
 }
 
-.rack {
+.rack-room {
   /* The open cover and the spine after it fit side by side on a phone. */
   --px: 0.82px;
   --pitch: calc(84 * var(--px));
   --open: calc(326 * var(--px));
   --cassette-x: calc(-10 * var(--px));
   --cassette-turn: -8deg;
-  position: relative;
-  display: flex;
   height: calc(490 * var(--px));
-  align-items: flex-end;
-  padding: 0 1.25rem;
-  overflow: auto hidden;
-  overscroll-behavior-x: contain;
-  scrollbar-width: none;
   /* The nine cassette fonts load when the shelf comes near, not with the first screen. */
   content-visibility: auto;
 }
 
+.rack {
+  position: relative;
+  display: flex;
+  height: 100%;
+  align-items: flex-end;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+}
+
 /* A short, filtered row stands in the middle. */
-.rack-slot:first-child {
+.rack:not([data-loop]) {
+  padding: 0 1.25rem;
+}
+
+.rack:not([data-loop]) .rack-slot:first-child {
   margin-left: auto;
 }
 
-.rack-slot:last-child {
+.rack:not([data-loop]) .rack-slot:last-child {
   margin-right: auto;
+}
+
+.rack[data-loop]::before {
+  width: var(--start, 0);
+  flex-shrink: 0;
+  order: -99999;
+  content: "";
+}
+
+/* The far end of the track, over 100 laptop screens from the middle either way. */
+.rack[data-loop]::after {
+  position: absolute;
+  left: 400000px;
+  width: 1px;
+  height: 1px;
+  content: "";
 }
 
 .rack-slot {
@@ -218,7 +243,7 @@
     justify-content: center;
   }
 
-  .rack {
+  .rack-room {
     /* As tall as the screen allows once the heading and the title below have their room. */
     --px: clamp(0.053rem, (100svh - 28.5rem) / 490, 0.0625rem);
     --pitch: calc(150 * var(--px));
@@ -226,6 +251,9 @@
     --cassette-x: calc(92 * var(--px));
     --cassette-turn: 9deg;
     margin-top: 0.75rem;
+  }
+
+  .rack:not([data-loop]) {
     padding: 0 3.75rem;
   }
 
