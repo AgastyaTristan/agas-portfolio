@@ -114,7 +114,7 @@ Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus
 - Deretan punggung kaset yang bisa digeser ke samping. Kaset muncul satu per satu, dan satu kaset selalu terbuka memperlihatkan cover.
 - Hover: kaset berputar memperlihatkan cover. Klik: pop-up detail. Di HP: ketukan pertama membuka kaset, ketukan kedua membuka detail.
 - Filter: All, Web, Game, Data, Video.
-- Bisa digeser dengan drag, tombol panah, dan keyboard. Di mobile memakai swipe.
+- Bisa digeser dengan trackpad, tombol panah, dan keyboard. Di mobile memakai swipe. Rak berputar tanpa ujung, kecuali hasil filter yang muat di satu layar.
 
 ### Gallery
 

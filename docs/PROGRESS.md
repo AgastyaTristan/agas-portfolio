@@ -57,7 +57,8 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - 40 commit dibagi ke 12 branch dan 12 PR, lalu di-merge berurutan ke `main`. Lint dan build lolos di setiap branch. Isi `main` setelah merge sama dengan versi lokal yang sudah dicek.
 - Revisi dari Agas setelah merge:
   - Tiap section pas satu layar laptop: ukuran halaman ikut tinggi layar (`html` di `globals.css`, 13 sampai 16 px). Dicek di 1280x680, 1470x797, 1470x830, 1440x900, dan 1728x990. Section About terdiri dari dua layar: profil dan riwayat. HP dan tablet tegak tetap mengikuti panjang isi.
-  - Rak project bergulir ke samping, kaset naik satu per satu saat pertama terlihat, dan kaset terbuka saat hover. Di HP ketukan pertama membuka kaset, ketukan kedua membuka detail. Rak tidak lagi berputar tanpa ujung, dan seret dengan mouse diganti geser trackpad serta tombol panah.
+  - Rak project bergulir ke samping, kaset naik satu per satu saat pertama terlihat, dan kaset terbuka saat hover. Di HP ketukan pertama membuka kaset, ketukan kedua membuka detail. Seret dengan mouse diganti geser trackpad serta tombol panah.
+  - Rak project berputar tanpa ujung di kedua arah. Kaset yang lewat dipindahkan ke sisi lain di luar layar, posisi scroll tidak diubah supaya momentum tidak putus. Hasil filter yang muat di satu layar tetap diam di tengah. Dicek di 375, 1470, dan 1920 px.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
