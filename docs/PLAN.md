@@ -1,6 +1,6 @@
 # Plan website portfolio Agastya Tristan
 
-Status: **plan di-ACC 27 Desember 2026**, lalu direvisi dua kali di hari yang sama (satu halaman, kemudian hero, warna, dan Contact). Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
+Status: **plan di-ACC 27 Desember 2026**, lalu direvisi tiga kali di hari yang sama (satu halaman; hero, warna, dan Contact; lalu ukuran tulisan hero). Sedang di langkah 1, desain Figma. Kode tampilan baru ditulis setelah desain Figma di-ACC.
 
 Progress harian ada di [PROGRESS.md](PROGRESS.md).
 
@@ -98,8 +98,9 @@ Cuplikan project, cuplikan foto, dan ajakan kontak yang dulu ada di Home dihapus
 
 ### Home
 
-- Foto kombi layar penuh, tulisan "Agastya Tristan" dalam satu baris, satu kalimat pembuka, dua tombol, dan dua kursor agent. Tidak ada foto diri dan tidak ada label Projects, Gallery, atau About me.
-- Di mobile nama menjadi dua baris. Foto kombi utuh di atas, kalimat dan tombol di bawahnya.
+- Foto kombi layar penuh, tulisan "Agastya Tristan" besar dalam dua baris, satu kalimat pembuka, dua tombol, dan dua kursor agent. Tidak ada foto diri dan tidak ada label Projects, Gallery, atau About me.
+- Ukuran di desktop 1440 px: "Agastya" selebar 990 px, kalimat pembuka 64 px, tombol dan menu navbar 20 px. Di mobile: nama selebar layar, kalimat 40 px.
+- Di mobile foto kombi utuh di atas, kalimat dan tombol di bawahnya.
 
 ### About
 

@@ -7,7 +7,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | # | Langkah | Status |
 |---|---|---|
 | 0 | Init project, git, remote | Selesai |
-| 1 | Desain Figma | Revisi 2 selesai, menunggu ACC |
+| 1 | Desain Figma | Revisi 3 selesai, menunggu ACC |
 | 2 | Bersihkan starter, pasang Motion | Belum |
 | 3 | Foto WebP dan pengecekan ukuran | Belum |
 | 4 | Tema, navbar, footer | Belum |
@@ -39,6 +39,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
   - Tujuh warna dibuat lebih kalem di seluruh file. Teks di atas warna aksen selalu gelap.
   - Contact dirancang ulang sebagai kartu pos tanpa foto diri, kontak ditulis 42 px (mobile 26 px) dengan tombol Copy.
   - Storyboard animasi pembuka disesuaikan: layout, type, color, photo.
+- Revisi 3 dari Agas selesai: tulisan hero diperbesar. Nama jadi dua baris, kalimat pembuka 48 ke 64 px, tombol dan menu navbar 16 ke 20 px. Mobile dan storyboard ikut disesuaikan.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
@@ -58,7 +59,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Gallery4 perlu target ukuran file (`cwebp -size`), karena kualitas 72 masih 964 KB.
 
 **Menunggu dari Agas**
-- ACC desain Figma revisi 2.
+- ACC desain Figma revisi 3.
 - Tombol "View the code" hanya dipasang untuk project yang repo-nya publik. Cerberus tidak punya repo publik di akun Agas.
 - Judul foto: "Good boy", "Red horns", "Kecak at dusk", dan "The council" masih usulan.
 - Gambar teaser untuk empat project video. Sampai ada, sampulnya hanya tipografi.
