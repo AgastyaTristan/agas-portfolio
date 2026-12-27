@@ -55,6 +55,9 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 12: metadata, gambar pratinjau link, favicon, dan data Person untuk mesin pencari. Lighthouse HP (3 kali): performa 96 sampai 97, aksesibilitas 100, best practices 100, SEO 100. Gambar pratinjau dan favicon belum ada di Figma, menunggu persetujuan.
 - Langkah 13: cek akhir di 320, 375, 768, 1024, dan 1440 px: tidak ada geser samping, gambar rusak, atau error konsol. Lighthouse desktop 100 di semua nilai. Mode reduced motion dicek lewat pengaturan Chrome, yang tersisa hanya perubahan transparansi. Map gallery yang menembus navbar diperbaiki. README dilengkapi.
 - 40 commit dibagi ke 12 branch dan 12 PR, lalu di-merge berurutan ke `main`. Lint dan build lolos di setiap branch. Isi `main` setelah merge sama dengan versi lokal yang sudah dicek.
+- Revisi dari Agas setelah merge:
+  - Tiap section pas satu layar laptop: ukuran halaman ikut tinggi layar (`html` di `globals.css`, 13 sampai 16 px). Dicek di 1280x680, 1470x797, 1470x830, 1440x900, dan 1728x990. Section About terdiri dari dua layar: profil dan riwayat. HP dan tablet tegak tetap mengikuti panjang isi.
+  - Rak project bergulir ke samping, kaset naik satu per satu saat pertama terlihat, dan kaset terbuka saat hover. Di HP ketukan pertama membuka kaset, ketukan kedua membuka detail. Rak tidak lagi berputar tanpa ujung, dan seret dengan mouse diganti geser trackpad serta tombol panah.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
@@ -66,6 +69,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Foto diri di About dan foto di folder Photography tetap dipakai, karena permintaan revisi hanya untuk hero dan Contact.
 - Favicon (kursor kuning) dan gambar pratinjau link (nama pixel di latar gelap) dipakai tanpa desain Figma. Agas menyetujuinya saat meminta merge semua PR.
 - Link Cerberus memakai https://cerberusracingitb.com/ karena alamat Vercel lamanya 404.
+- Ukuran section dan perilaku rak di website sekarang berbeda dari Figma, atas permintaan langsung Agas. Figma belum disesuaikan.
 
 **Temuan**
 - Repo GitHub ini memakai format hash SHA-256, berbeda dari repo Agas yang lain (SHA-1). Repo lokal awalnya SHA-1 sehingga push ditolak, lalu dikonversi dengan `git fast-export` dan `git fast-import`. Hash commit berubah, isinya sama. Saat clone tidak perlu langkah khusus.

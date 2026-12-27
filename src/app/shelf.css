@@ -1,57 +1,87 @@
 /*
- * --distance is how many places a tape stands from the middle: 0 shows its cover, 1 and
- * further away show the spine. Everything between is the turn of the box.
+ * A shelf that scrolls sideways. --turn goes from 0, the spine, to 1, the front cover.
+ * The open slot grows by as much as the last one shrinks, so the row keeps its width
+ * and the tape under the mouse stays under the mouse.
  * Lengths are drawn at desktop size and scaled with --px.
  */
+@property --turn {
+  syntax: "<number>";
+  inherits: true;
+  initial-value: 0;
+}
+
+/* Registered, so project-shelf.tsx can read them in pixels. */
+@property --pitch {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
+@property --open {
+  syntax: "<length>";
+  inherits: true;
+  initial-value: 0px;
+}
+
 .rack {
-  --px: 0.94px;
-  --gap: calc(207 * var(--px));
-  --pitch: calc(86 * var(--px));
+  /* The open cover and the spine after it fit side by side on a phone. */
+  --px: 0.82px;
+  --pitch: calc(84 * var(--px));
+  --open: calc(326 * var(--px));
   --cassette-x: calc(-10 * var(--px));
   --cassette-turn: -8deg;
   position: relative;
-  isolation: isolate;
-  height: calc(478 * var(--px));
-  /* The board hides whatever slides below it. */
-  clip-path: inset(-20rem 0 0);
-  cursor: grab;
-  touch-action: pan-y;
-  user-select: none;
+  display: flex;
+  height: calc(490 * var(--px));
+  align-items: flex-end;
+  padding: 0 1.25rem;
+  overflow: auto hidden;
+  overscroll-behavior-x: contain;
+  scrollbar-width: none;
+  /* The nine cassette fonts load when the shelf comes near, not with the first screen. */
+  content-visibility: auto;
 }
 
-.rack:active {
-  cursor: grabbing;
+/* A short, filtered row stands in the middle. */
+.rack-slot:first-child {
+  margin-left: auto;
 }
 
-/* The nine cassette fonts load when the shelf comes near, not with the first screen. */
-@supports (overflow-clip-margin: 1px) {
-  .rack {
-    content-visibility: auto;
-    overflow-clip-margin: 20rem;
-  }
+.rack-slot:last-child {
+  margin-right: auto;
 }
 
 .rack-slot {
-  --near: clamp(-1, var(--distance), 1);
-  --turn: calc(1 - max(var(--near), -1 * var(--near)));
   --angle: calc(90deg * var(--turn));
-  position: absolute;
-  bottom: 0;
-  left: 50%;
-  width: calc(71 * var(--px));
+  position: relative;
+  width: var(--pitch);
   height: calc(442 * var(--px));
-  margin-left: calc(-35.5 * var(--px));
-  transform: translateX(calc(var(--gap) * var(--near) + var(--pitch) * (var(--distance) - var(--near))));
+  flex-shrink: 0;
+}
+
+.rack-slot[data-open] {
+  --turn: 1;
+  z-index: 1;
+  width: var(--open);
 }
 
 .tape {
+  position: absolute;
+  inset: 0;
   display: block;
-  height: 100%;
-  transition: translate 0.2s ease-out, rotate 0.2s ease-out;
 }
 
 .tape:focus-visible {
-  outline-offset: 6px;
+  outline-offset: -3px;
+}
+
+.tape > span {
+  position: relative;
+  width: calc(71 * var(--px));
+  margin: 0 auto;
+  translate: calc(-0.36 * var(--cassette-x) * var(--turn));
+  /* The link fills the slot. The hidden cassette is wider and would catch the neighbours' clicks. */
+  pointer-events: none;
 }
 
 .tape-box {
@@ -181,48 +211,49 @@
 }
 
 @media (width >= 48rem) {
+  .project {
+    display: flex;
+    min-height: var(--screen);
+    flex-direction: column;
+    justify-content: center;
+  }
+
   .rack {
-    /* A little smaller on short screens, so the button below stays in view. */
-    --px: clamp(0.88px, (100svh - 30.5rem) / 478, 1px);
-    --gap: 294.6px;
-    --pitch: 91.3px;
-    --cassette-x: 92px;
+    /* As tall as the screen allows once the heading and the title below have their room. */
+    --px: clamp(0.053rem, (100svh - 28.5rem) / 490, 0.0625rem);
+    --pitch: calc(150 * var(--px));
+    --open: calc(500 * var(--px));
+    --cassette-x: calc(92 * var(--px));
     --cassette-turn: 9deg;
+    margin-top: 0.75rem;
+    padding: 0 3.75rem;
   }
 
   .shelf-title {
-    min-height: 5.4rem;
-    font-size: min(6rem, (100vw - 19rem) / (var(--length) * 0.38));
+    min-height: 4rem;
+    font-size: min(4.25rem, (100vw - 19rem) / (var(--length) * 0.38));
     white-space: nowrap;
-  }
-}
-
-@media (hover: hover) {
-  .rack-slot:hover {
-    z-index: 60 !important;
-  }
-
-  .tape:hover {
-    translate: 0 calc(-26 * var(--px));
-    rotate: 3deg;
   }
 }
 
 @media (prefers-reduced-motion: no-preference) {
   .rack-slot {
-    animation: tape-in 0.35s ease-out backwards;
+    transition:
+      width 0.5s cubic-bezier(0.2, 0.8, 0.2, 1),
+      --turn 0.5s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+
+  .rack-slot:not([data-shown]) .tape {
+    visibility: hidden;
+  }
+
+  .rack-slot[data-shown] .tape {
+    animation: tape-in 0.5s cubic-bezier(0.2, 0.8, 0.2, 1) calc(var(--order) * 90ms) backwards;
   }
 
   @keyframes tape-in {
     from {
-      translate: 0 3rem;
-      opacity: 0;
+      translate: 0 100%;
     }
-  }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .tape {
-    transition: none;
   }
 }

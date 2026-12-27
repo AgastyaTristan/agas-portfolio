@@ -1,16 +1,7 @@
 "use client";
 
-import {
-  animate,
-  motion,
-  useMotionValue,
-  useMotionValueEvent,
-  useReducedMotion,
-  useScroll,
-  useTransform,
-  type MotionValue,
-} from "motion/react";
-import { useRef, useState } from "react";
+import { useReducedMotion } from "motion/react";
+import { useEffect, useRef, useState } from "react";
 import { projectKinds, projects, type Project } from "@/data/projects";
 import { DetailLink } from "./detail-link";
 import { PixelIcon } from "./pixel-icons";
@@ -22,25 +13,11 @@ type Filter = (typeof filters)[number];
 const filtered = (filter: Filter) =>
   filter === "All" ? projects : projects.filter((project) => project.kind === filter);
 
-/** Pixels of dragging that move the shelf by one tape. */
-const dragStep = 110;
-
-/** The shelf is a loop, so a tape can be reached from both sides. Zero is the middle. */
-function loop(value: number, count: number) {
-  const first = -Math.floor((count - 1) / 2) - 0.5;
-  return ((((value - first) % count) + count) % count) + first;
-}
-
-/** Tapes roll past while the shelf comes in and leaves, and stand still while it is in view. */
-function scrollSteps(progress: number) {
-  if (progress < 0.32) return -Math.ceil((0.32 - progress) / 0.08);
-  if (progress > 0.7) return Math.ceil((progress - 0.7) / 0.08);
-  return 0;
-}
+/** Milliseconds the mouse rests on a tape before it opens, so crossing the shelf stays calm. */
+const hoverDelay = 60;
 
 export function ProjectShelf({ heading }: { heading: React.ReactNode }) {
   const [filter, setFilter] = useState<Filter>("All");
-  const list = filtered(filter);
 
   return (
     <>
@@ -64,103 +41,112 @@ export function ProjectShelf({ heading }: { heading: React.ReactNode }) {
           ))}
         </div>
       </div>
-      <Rack key={filter} list={list} />
+      <Rack key={filter} list={filtered(filter)} />
     </>
   );
 }
 
+/** A row of tapes that scrolls sideways. One tape is always open: the last one hovered, tapped or focused. */
 function Rack({ list }: { list: Project[] }) {
-  const count = list.length;
   const still = useReducedMotion();
   const rack = useRef<HTMLUListElement>(null);
-  const position = useMotionValue(0);
-  const target = useRef(0);
-  const steps = useRef(0);
-  const dragged = useRef(false);
-  const [middle, setMiddle] = useState(0);
-  const project = list[middle];
+  const hover = useRef<ReturnType<typeof setTimeout>>(undefined);
+  const touched = useRef(false);
+  const [open, setOpen] = useState(0);
+  const project = list[open];
 
-  useMotionValueEvent(position, "change", (value) => {
-    setMiddle(((Math.round(value) % count) + count) % count);
-  });
+  useEffect(() => () => clearTimeout(hover.current), []);
 
-  const moveTo = (next: number) => {
-    target.current = next;
-    if (still) position.set(next);
-    else animate(position, next, { type: "spring", duration: 0.7, bounce: 0.12 });
+  // Tapes that come into view together rise one after the other.
+  useEffect(() => {
+    const observer = new IntersectionObserver(
+      (entries) => {
+        entries
+          .filter((entry) => entry.isIntersecting)
+          .forEach(({ target }, order) => {
+            (target as HTMLElement).style.setProperty("--order", String(order));
+            target.setAttribute("data-shown", "");
+            observer.unobserve(target);
+          });
+      },
+      { threshold: 0.15 },
+    );
+    for (const slot of rack.current?.children ?? []) observer.observe(slot);
+    return () => observer.disconnect();
+  }, []);
+
+  /** Opens a tape and scrolls it to the middle, counting with the widths the shelf will have once it is open. */
+  const bringToMiddle = (index: number) => {
+    setOpen(index);
+    if (!rack.current) return;
+    const style = getComputedStyle(rack.current);
+    const pixels = (name: string) => parseFloat(style.getPropertyValue(name));
+    const middle = pixels("padding-left") + index * pixels("--pitch") + pixels("--open") / 2;
+    rack.current.scrollTo({ left: middle - rack.current.clientWidth / 2, behavior: still ? "instant" : "smooth" });
   };
-  const step = (by: number) => moveTo(target.current + by);
-  const bringToMiddle = (index: number) => step(Math.round(loop(index - target.current, count)));
-
-  const { scrollYProgress } = useScroll({ target: rack, offset: ["start end", "end start"] });
-  useMotionValueEvent(scrollYProgress, "change", (progress) => {
-    if (still || count === 1) return;
-    const next = scrollSteps(progress);
-    if (next === steps.current) return;
-    step(next - steps.current);
-    steps.current = next;
-  });
+  const neighbour = (by: number) => (open + by + list.length) % list.length;
 
   return (
     <>
-      <motion.ul
+      <ul
         ref={rack}
         aria-label="Projects"
         className="rack"
-        onPanStart={() => {
-          dragged.current = true;
-          position.stop();
-        }}
-        onPan={(_, { delta }) => {
-          if (count > 1) position.set(position.get() - delta.x / dragStep);
-        }}
-        onPanEnd={(_, { velocity }) => {
-          if (count > 1) moveTo(Math.round(position.get() - (velocity.x * 0.12) / dragStep));
-          // The click that ends a drag arrives right after this.
-          setTimeout(() => {
-            dragged.current = false;
-          });
-        }}
-        onClickCapture={(event) => {
-          if (dragged.current) {
-            event.preventDefault();
-            event.stopPropagation();
-          }
-        }}
+        onPointerLeave={() => clearTimeout(hover.current)}
         onKeyDown={(event) => {
           const by = event.key === "ArrowLeft" ? -1 : event.key === "ArrowRight" ? 1 : 0;
-          if (!by || count === 1) return;
+          if (!by || list.length === 1) return;
           event.preventDefault();
-          step(by);
-          const index = ((target.current % count) + count) % count;
+          const index = neighbour(by);
+          bringToMiddle(index);
           rack.current?.querySelectorAll("a")[index]?.focus({ preventScroll: true });
         }}
       >
         {list.map((item, index) => (
-          <Slot key={item.slug} index={index} count={count} position={position}>
+          <li
+            key={item.slug}
+            data-open={index === open || undefined}
+            className="rack-slot"
+            onPointerEnter={(event) => {
+              if (event.pointerType !== "mouse") return;
+              clearTimeout(hover.current);
+              hover.current = setTimeout(() => setOpen(index), hoverDelay);
+            }}
+          >
             <DetailLink
               slug={item.slug}
               draggable={false}
               aria-label={`${item.title}, ${item.kind}, ${item.year}`}
+              onPointerDown={(event) => {
+                touched.current = event.pointerType !== "mouse";
+              }}
               onFocus={(event) => {
-                if (event.currentTarget.matches(":focus-visible")) bringToMiddle(index);
+                if (event.currentTarget.matches(":focus-visible") && index !== open) bringToMiddle(index);
+              }}
+              onClick={(event) => {
+                // Touch has no hover: the first tap opens the tape, the next one its details.
+                if (!touched.current) return;
+                touched.current = false;
+                if (index === open) return;
+                event.preventDefault();
+                bringToMiddle(index);
               }}
               className="tape"
             >
               <Tape project={item} />
             </DetailLink>
-          </Slot>
+          </li>
         ))}
-      </motion.ul>
+      </ul>
       <div className="rack-board" />
 
-      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 px-5 pt-6 md:px-15 md:pt-8.5">
-        <StepButton direction="previous" hidden={count === 1} onClick={() => step(-1)} />
+      <div className="grid grid-cols-[1fr_auto_1fr] items-center gap-x-4 px-5 pt-6 md:px-15 md:pt-5">
+        <StepButton direction="previous" hidden={list.length === 1} onClick={() => bringToMiddle(neighbour(-1))} />
         <div className="order-last col-span-3 text-center md:order-none md:col-span-1">
           <h3 className="shelf-title" style={{ "--length": project.title.length } as React.CSSProperties}>
             {project.title}
           </h3>
-          <p className="mt-1.5 text-dusk md:text-lead">
+          <p className="mt-1.5 text-dusk md:mt-1">
             {project.role}, {project.year}
           </p>
           <DetailLink
@@ -170,33 +156,9 @@ function Rack({ list }: { list: Project[] }) {
             Open details
           </DetailLink>
         </div>
-        <StepButton direction="next" hidden={count === 1} onClick={() => step(1)} />
+        <StepButton direction="next" hidden={list.length === 1} onClick={() => bringToMiddle(neighbour(1))} />
       </div>
     </>
-  );
-}
-
-type SlotProps = {
-  index: number;
-  count: number;
-  position: MotionValue<number>;
-  children: React.ReactNode;
-};
-
-/** Hands the distance from the middle to shelf.css, which turns it into place and rotation. */
-function Slot({ index, count, position, children }: SlotProps) {
-  const distance = useTransform(position, (value) => loop(index - value, count));
-  // A tape fades out where the loop ends, then comes back on the other side.
-  const opacity = useTransform(distance, (value) => {
-    const first = -Math.floor((count - 1) / 2) - 0.5;
-    return count === 1 ? 1 : Math.min(1, 2 * Math.min(value - first, first + count - value));
-  });
-  const zIndex = useTransform(distance, (value) => 50 - Math.round(Math.abs(value) * 4));
-
-  return (
-    <motion.li className="rack-slot" style={{ "--distance": distance, opacity, zIndex } as never}>
-      {children}
-    </motion.li>
   );
 }
 

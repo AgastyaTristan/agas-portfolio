@@ -46,6 +46,9 @@
 @layer base {
   :root {
     --navbar: 4rem;
+    --marquee: 3.5rem;
+    /* The room a section fills on a laptop. Elsewhere sections are as tall as their content. */
+    --screen: auto;
     color-scheme: dark;
   }
 
@@ -86,6 +89,20 @@
   @media (width >= 48rem) {
     :root {
       --navbar: 4.5rem;
+    }
+  }
+
+  /*
+   * Every size is in rem, so a short laptop screen shrinks the whole page together.
+   * 1.78svh is 16 pixels on a screen 900 pixels tall. Percentages keep the visitor's own font size.
+   */
+  @media (width >= 64rem) and (orientation: landscape) {
+    :root {
+      --screen: min(100svh - var(--navbar), 64rem);
+    }
+
+    html {
+      font-size: clamp(81.25%, 1.78svh, 100%);
     }
   }
 

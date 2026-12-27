@@ -26,9 +26,9 @@ export function About() {
             <SelectedText>about me</SelectedText>
             <SectionCursor label="type" tone="mango" />
           </h2>
-          <p className="mt-9 max-w-[47.5rem] text-lead font-medium md:mt-13">{profile.intro}</p>
+          <p className="mt-9 max-w-[47.5rem] text-lead md:mt-11 font-medium">{profile.intro}</p>
           {profile.bio.map((paragraph) => (
-            <p key={paragraph} className="mt-6 max-w-[43.75rem] md:mt-7">
+            <p key={paragraph} className="mt-5 max-w-[47.5rem]">
               {paragraph}
             </p>
           ))}

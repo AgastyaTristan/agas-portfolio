@@ -66,8 +66,8 @@
   .hero {
     --u: min(1cqw, 1.739cqh);
     container-type: size;
-    height: calc(100svh - var(--navbar));
-    min-height: 34rem;
+    height: calc(100svh - var(--navbar) - var(--marquee));
+    min-height: 32rem;
   }
 
   .hero-photo {
