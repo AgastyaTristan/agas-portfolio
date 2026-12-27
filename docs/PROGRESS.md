@@ -19,7 +19,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 | 10 | Gallery | Selesai |
 | 11 | About dan Contact | Selesai |
 | 12 | SEO dan performa | Selesai |
-| 13 | Cek akhir dan README | Belum |
+| 13 | Cek akhir dan README | Selesai |
 
 ## 2026-12-27
 
@@ -51,8 +51,9 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 - Langkah 8: pop-up detail untuk project dan foto. Esc, klik di luar, tombol Back, panah kiri dan kanan, fokus kembali ke item asal, dan alamat ?open=<slug> sudah dicek
 - Langkah 9: rak project berisi 11 kaset dengan filter, seret, tombol panah, dan keyboard. Tujuh link web dan GitHub menjawab 200; empat link Instagram belum bisa dipastikan dari skrip
 - Langkah 10: gallery empat map. Foto muncul saat hover, fokus keyboard, atau ketukan pertama; ketukan kedua membuka pop-up. Foto baru cukup ditambah di src/data/photos.ts
-- Langkah 11: Langkah 11: About (foto, judul terseleksi, dock 16 skill, folder riwayat) dan Contact (kartu pos, tombol salin) selesai.
-- Langkah 12: Langkah 12: metadata, gambar pratinjau link, favicon, dan data Person untuk mesin pencari. Lighthouse HP (3 kali): performa 96 sampai 97, aksesibilitas 100, best practices 100, SEO 100. Gambar pratinjau dan favicon belum ada di Figma, menunggu persetujuan.
+- Langkah 11: About (foto, judul terseleksi, dock 16 skill, folder riwayat) dan Contact (kartu pos, tombol salin) selesai.
+- Langkah 12: metadata, gambar pratinjau link, favicon, dan data Person untuk mesin pencari. Lighthouse HP (3 kali): performa 96 sampai 97, aksesibilitas 100, best practices 100, SEO 100. Gambar pratinjau dan favicon belum ada di Figma, menunggu persetujuan.
+- Langkah 13: cek akhir di 320, 375, 768, 1024, dan 1440 px: tidak ada geser samping, gambar rusak, atau error konsol. Lighthouse desktop 100 di semua nilai. Mode reduced motion dicek lewat pengaturan Chrome, yang tersisa hanya perubahan transparansi. Map gallery yang menembus navbar diperbaiki. README dilengkapi.
 
 **Keputusan**
 - Desain Figma dibuat dan di-ACC dulu, baru coding.
@@ -73,5 +74,7 @@ Log pengerjaan website portfolio. Entri terbaru di atas. Rencana lengkap ada di 
 
 **Menunggu dari Agas**
 - Tombol "View the code" hanya dipasang untuk project yang repo-nya publik. Cerberus tidak punya repo publik di akun Agas.
+- Persetujuan favicon (kursor kuning) dan gambar pratinjau link (nama pixel di latar gelap), karena keduanya belum ada di Figma.
+- Buka sekali empat link Instagram di project video. Skrip tidak bisa memastikan isinya.
 - Judul foto: "Good boy", "Red horns", "Kecak at dusk", dan "The council" masih usulan.
 - Gambar teaser untuk empat project video. Sampai ada, sampulnya hanya tipografi.
