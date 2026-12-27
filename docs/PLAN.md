@@ -69,7 +69,7 @@ Satu potongan digambar satu kursor: 13 di laptop, 9 di HP, ditambah beberapa kur
 Aturannya:
 
 - Berjalan setiap kali halaman dimuat, termasuk reload. Reload selalu mulai lagi dari atas. Link ke section atau pop-up dan tombol kembali langsung ke tempatnya.
-- Klik, scroll, atau tombol keyboard apa pun langsung menyelesaikannya. Tombol Skip tidak ada karena animasinya singkat.
+- Scroll ditahan sampai animasi selesai. Klik, tap, Escape, Enter, atau Tab langsung menyelesaikannya. Tombol Skip tidak ada karena animasinya singkat.
 - Isi halaman sudah ada di HTML sejak awal, jadi mesin pencari dan pembaca layar tidak menunggu animasi.
 - Setelah selesai, dua kursor tetap tinggal dan sesekali bergerak pelan. Di section lain hanya muncul satu kursor kecil di judul.
 - Untuk pengguna `prefers-reduced-motion`, halaman langsung tampil jadi.
